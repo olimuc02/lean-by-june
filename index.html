@@ -217,6 +217,19 @@ details.day.today{box-shadow:0 0 0 1.5px rgba(255,138,61,.5)}
 .seg{background:var(--card2);border:none}
 input,textarea,select{border:1px solid transparent;background:var(--card2)}
 .upl label{border-color:var(--line2)}
+
+/* ---------- iPhone fixes ---------- */
+/* solid strip behind the status bar so content doesn't scroll under the clock */
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:20}
+/* iOS gives date/time fields a fixed width; make them shrink to their column */
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;width:100%;min-height:46px;line-height:1.2;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
+.row>.grow,.row>input{min-width:0}
+.rem input[type=time]{width:112px;flex:none}
+input,textarea,select{font-size:16px}  /* stops iPhone zooming in when you tap a field */
+.wt{font-size:16px}
+details.fold>summary{-webkit-user-select:none;user-select:none}
+details.fold .chev{display:inline-block;width:14px;text-align:center}
 </style>
 </head>
 <body>
@@ -350,30 +363,22 @@ input,textarea,select{border:1px solid transparent;background:var(--card2)}
 <!-- REMINDERS -->
 <section class="view" id="v-rem">
   <button class="link" data-back="more" style="margin-top:8px">‹ Plan</button>
-  <header class="top" style="margin-top:4px"><div class="grow"><h1>Reminders</h1><div class="sub" style="margin-top:4px">Goes into your phone's Calendar, so it buzzes even when the app is closed.</div></div></header>
+  <header class="top" style="margin-top:4px"><div class="grow"><h1>Reminders</h1><div class="sub" style="margin-top:4px">Notifications on your phone, even when the app is closed.</div></div></header>
+  <div class="card" id="pushBox"></div>
+  <div class="sect">What To Remind You About</div>
   <div class="card" id="remList"></div>
-  <button class="on wide" id="icsBtn" style="padding:14px">📅 Add Reminders To My Calendar</button>
-  <div class="card">
-    <div class="title">How It Works</div>
-    <ul class="plain hint" style="font-size:14px">
-      <li><b>iPhone:</b> tap the button, tap the downloaded file, then <b>Add All</b>.</li>
-      <li><b>Mac:</b> open the downloaded file and it goes into Calendar. If you use iCloud it shows up on your phone too.</li>
-      <li>Each gym reminder lists that day's exercises, so you can see the plan right from the notification.</li>
-      <li>They repeat every week until your goal date, then stop.</li>
-      <li>Changing a time later? Delete the old "Lean" events in Calendar first, then add them again so you don't get doubles.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <div class="title">In-App Nudges</div>
-    <div class="hint">When you open the app, the Today screen also tells you what's missing: no sleep logged, protein behind in the evening, Sunday check-in due, weights you should go up on, and so on.</div>
-  </div>
+  <div class="foot" style="text-align:left;margin:4px 6px">Reminders are smart: no gym reminder if you've already logged the workout, and the protein one tells you how many grams you have left (when sync is on).</div>
+  <details class="card fold" style="margin-top:18px"><summary><span class="icon tint-v">📅</span><span class="grow title">Or Use Your Calendar Instead</span><span class="chev">›</span></summary>
+    <div class="hint" style="margin-top:8px">Downloads a calendar file with the same reminders. On iPhone tap the file, then <b>Add All</b>. If you change times later, delete the old "Lean" events first.</div>
+    <button class="wide" id="icsBtn">Download Calendar File</button>
+  </details>
 </section>
 
 <!-- MORE -->
 <section class="view" id="v-more">
   <header class="top"><div class="grow"><div class="eyebrow">Lean By June</div><h1>Plan</h1></div></header>
   <div class="list">
-    <button class="lrow" data-go="rem"><span class="icon tint-y">🔔</span><span class="grow"><b>Reminders</b><small>Gym, runs, check-in, protein, bedtime</small></span><span class="chev">›</span></button>
+    <button class="lrow" data-go="rem"><span class="icon tint-y">🔔</span><span class="grow"><b>Reminders</b><small>Push notifications for gym, runs, protein, check-in</small></span><span class="chev">›</span></button>
   </div>
   <details class="card fold" id="syncFold"><summary><span class="icon tint-b">☁️</span><span class="grow"><span class="title">Sync Laptop + Phone</span><span class="hint" id="syncSum" style="display:block"></span></span><span class="chev">›</span></summary><div id="syncBox"></div></details>
   <details class="card fold"><summary><span class="icon tint-o">🧮</span><span class="grow title">The Honest Math</span><span class="chev">›</span></summary><div id="mathBox" class="hint" style="font-size:14px;color:var(--text);margin-top:10px"></div></details>
@@ -483,7 +488,7 @@ S.settings={...DEF.settings,...S.settings};S.days=S.days||{};S.measures=S.measur
 S.rem=S.rem||{};for(const k in REMDEF)S.rem[k]={on:REMDEF[k].on,time:REMDEF[k].time,...(S.rem[k]||{})};
 S.meals=S.meals||[];S.deleted=S.deleted||{};
 const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage Full: Back Up Your Data')}};
-const save=()=>{saveLocal();if(typeof syncPush==='function')syncPush()};
+const save=()=>{saveLocal();if(typeof syncPush==='function')syncPush();if(typeof pushRefresh==='function')pushRefresh()};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -932,7 +937,46 @@ $('mSave').onclick=async()=>{
 $('mTable').addEventListener('click',async e=>{const d=e.target.dataset.del;if(!d||!confirm('Delete this check-in and its photos?'))return;S.measures=S.measures.filter(m=>m.date!==d);S.deleted['m:'+d]=Date.now();for(const v of ['front','side']){await pDel(d+':'+v);syncPhotoDel(d+':'+v)}save();renderProgress()});
 
 /* ============================== REMINDERS ============================== */
+/* ---- push notifications ---- */
+const PUSH_URL='https://lean-push.thrift-hunter-ebay-verify.workers.dev';
+const VAPID_PUBLIC='BLCFUfQCRUHhruwvPW1PogN7M-BHAEVJyolLIernxRelSnjXahtRj8_GPBBYXGbOtHkdgTDyczJGvrfMIAbxQcA';
+const PUSHID=(()=>{try{let v=localStorage.getItem('lean_push_id');if(!v){v=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%56]).join('');localStorage.setItem('lean_push_id',v)}return v}catch(e){return ''}})();
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+const pushOn=()=>{try{return localStorage.getItem('lean_push_on')==='1'}catch(e){return false}};
+const pushCfg=()=>({rem:Object.fromEntries(Object.entries(S.rem).map(([k,r])=>[k,{on:!!r.on,time:r.time}])),start:S.settings.start,goal:S.settings.goal,sync:SY.code||'',protein:S.settings.protein});
+var pushBusy=false,pushLast='';
+async function pushSend(path,extra){const r=await fetch(PUSH_URL+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:PUSHID,...extra})});return r.json().catch(()=>({}))}
+async function pushSubscribe(){
+  const reg=await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub){const k=VAPID_PUBLIC.replace(/-/g,'+').replace(/_/g,'/');const raw=Uint8Array.from(atob(k+'='.repeat((4-k.length%4)%4)),c=>c.charCodeAt(0));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:raw})}
+  const cfg=pushCfg();pushLast=JSON.stringify(cfg);
+  return pushSend('/subscribe',{sub:sub.toJSON(),cfg});
+}
+// keep the sender up to date when reminder times, goal or sync change
+var pushT;function pushRefresh(){if(!pushOn())return;clearTimeout(pushT);pushT=setTimeout(()=>{if(JSON.stringify(pushCfg())!==pushLast)pushSubscribe().catch(()=>{})},1500)}
+function renderPush(){
+  const b=$('pushBox');if(!b)return;
+  const supported='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+  if(isIOS&&!standalone){b.innerHTML='<div class="row"><span class="icon tint-y">📲</span><div class="grow"><div class="title">Add To Home Screen First</div><div class="hint">iPhone only sends notifications to apps on your Home Screen.</div></div></div><ol class="plain hint" style="margin-top:12px"><li>Tap the <b>Share</b> button in Safari (the square with the arrow).</li><li>Tap <b>Add to Home Screen</b>.</li><li>Open Lean from your Home Screen and come back here.</li></ol>';return}
+  if(!supported){b.innerHTML='<div class="hint">This browser can\'t do notifications. Use the calendar option below instead.</div>';return}
+  const perm=Notification.permission;
+  if(perm==='denied'){b.innerHTML='<div class="row"><span class="icon tint-y">🔕</span><div class="grow"><div class="title">Notifications Are Blocked</div><div class="hint">'+(isIOS?'Open iPhone <b>Settings → Notifications → Lean</b> and turn on Allow Notifications.':'Allow notifications for this site in your browser settings.')+'</div></div></div>';return}
+  if(pushOn()&&perm==='granted'){b.innerHTML='<div class="row"><span class="icon tint-g">🔔</span><div class="grow"><div class="title">Notifications Are On</div><div class="hint">Change times below. They update automatically.</div></div></div><div class="row" style="gap:8px;margin-top:14px"><button class="grow" data-push="test">Send A Test</button><button class="grow ghost" data-push="off">Turn Off</button></div>';return}
+  b.innerHTML='<div class="row"><span class="icon tint-o">🔔</span><div class="grow"><div class="title">Turn On Notifications</div><div class="hint">Workouts, protein, sleep and your Sunday check-in, at the times you pick below.</div></div></div><button class="on wide" data-push="on"'+(pushBusy?' disabled':'')+'>'+(pushBusy?'Turning On…':'Turn On Notifications')+'</button>';
+}
+$('v-rem').addEventListener('click',async e=>{
+  const a=e.target.closest('[data-push]')?.dataset.push;if(!a)return;
+  try{
+    if(a==='on'){pushBusy=true;renderPush();const p=await Notification.requestPermission();if(p!=='granted'){pushBusy=false;return renderPush()}
+      const r=await pushSubscribe();pushBusy=false;if(!r.ok)throw new Error(r.error||'failed');localStorage.setItem('lean_push_on','1');renderPush();await pushSend('/test',{});toast('Notifications On 🔔')}
+    if(a==='test'){await pushSubscribe();const r=await pushSend('/test',{});toast(r.ok?'Test Sent: Check Your Phone':'Test Failed. Try Turning Off And On')}
+    if(a==='off'){localStorage.removeItem('lean_push_on');await pushSend('/unsubscribe',{});try{(await (await navigator.serviceWorker.ready).pushManager.getSubscription())?.unsubscribe()}catch(_){}renderPush();toast('Notifications Off')}
+  }catch(err){pushBusy=false;renderPush();toast('Couldn\'t Turn On. Check Your Connection')}
+});
+
 function renderRem(){
+  renderPush();
   $('remList').innerHTML=Object.entries(REMDEF).map(([k,r])=>'<div class="rem"><button class="sw '+(S.rem[k].on?'on':'')+'" data-sw="'+k+'" aria-label="'+r.t+'"></button><div class="grow"><div class="title">'+r.t+'</div><div class="hint">'+r.h+'</div></div><input type="time" data-rt="'+k+'" value="'+S.rem[k].time+'"></div>').join('');
 }
 $('remList').addEventListener('click',e=>{const k=e.target.dataset.sw;if(!k)return;S.rem[k].on=!S.rem[k].on;S.ru=Date.now();save();renderRem()});
@@ -1570,7 +1614,7 @@ async function syncPhotos(){
 }
 function syncStatus(){if($('v-more').classList.contains('act'))renderSync()}
 function renderSync(){
-  const b=$('syncBox');if($('syncSum'))$('syncSum').textContent=SY.code?(SY.err?'Paused':'✓ On'):'Off · tap to set up';
+  pushRefresh();const b=$('syncBox');if($('syncSum'))$('syncSum').textContent=SY.code?(SY.err?'Paused':'✓ On'):'Off · tap to set up';
   if(!SY.code){b.innerHTML='<div class="hint">Log on your phone at the gym, check charts on your laptop. Everything stays the same on both. Your data is kept under a private 16-character code that only your devices know.</div>'+
     '<button class="on wide" data-sync="on">Turn On Sync</button>'+
     '<label class="f">Already Turned On On Your Other Device? Enter Its Code</label><div class="row" style="gap:6px"><input id="syncIn" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off"><button data-sync="join" style="flex:none">Connect</button></div>';return}
