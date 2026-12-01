@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e1116">
+<meta name="theme-color" content="#0a0c10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lean By June">
@@ -12,98 +12,126 @@
 <title>Lean By June</title>
 <style>
 :root{
-  --bg:#0e1116;--card:#171b22;--card2:#1f242d;--line:#2a303b;
-  --text:#eef1f5;--dim:#8b93a1;--accent:#ff8a3d;--good:#3ddc84;--warn:#ffcc4d;--bad:#ff5d5d;--blue:#5aa9ff;
+  --bg:#0a0c10;--card:#14171d;--card2:#1c2028;--card3:#242934;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
+  --text:#f2f4f7;--dim:#8c94a3;--faint:#5d6574;--accent:#ff8a3d;--accent2:#ffb07a;--good:#34d399;--warn:#fbbf24;--bad:#f87171;--blue:#60a5fa;--violet:#a78bfa;
+  --r:20px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Segoe UI,Roboto,sans-serif}
-body{padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom))}
-.wrap{max-width:560px;margin:0 auto;padding:16px}
-h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.5px}
-h2{font-size:19px;margin:22px 0 6px}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:env(safe-area-inset-top) 0 calc(92px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:12px 16px 16px}
+h1{font-size:30px;margin:2px 0 0;letter-spacing:-.8px;font-weight:700}
+h2{font-size:20px;margin:28px 2px 8px;letter-spacing:-.4px;font-weight:700}
 .sub{color:var(--dim);font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
 .row{display:flex;align-items:center;gap:12px}
 .between{justify-content:space-between}
 .grow{flex:1;min-width:0}
-button{font:inherit;color:inherit;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
-button:active{transform:scale(.97)}
-button:disabled{opacity:.3}
-button.on{background:var(--accent);border-color:var(--accent);color:#1a0d02;font-weight:600}
-button.small{padding:6px 10px;font-size:14px;border-radius:10px}
-button.wide{width:100%;margin-top:10px}
-button.ghost{background:none;border-color:transparent;color:var(--dim)}
-input,textarea,select{font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
-textarea{min-height:60px;resize:vertical}
-label.f{display:block;font-size:13px;color:var(--dim);margin:10px 0 4px}
-.check{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:18px;background:transparent;padding:0}
-.check.done{background:var(--good);border-color:var(--good);color:#04210f}
-.icon{font-size:24px;width:34px;text-align:center;flex:none}
-.title{font-weight:600}
+b,.title,.big,.stat b,td{font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:15px;color:inherit;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;font-weight:500;transition:transform .12s,background .15s}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.25}
+button.on{background:var(--accent);border-color:transparent;color:#1d0e03;font-weight:650;box-shadow:0 6px 18px -8px rgba(255,138,61,.7)}
+button.small{padding:7px 11px;font-size:14px;border-radius:11px}
+button.wide{width:100%;margin-top:12px;padding:13px}
+button.ghost{background:none;border-color:transparent;color:var(--dim);box-shadow:none}
+input,textarea,select{font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;outline:none;transition:border-color .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+textarea{min-height:64px;resize:vertical}
+label.f{display:block;font-size:13px;color:var(--dim);margin:12px 0 6px;font-weight:500}
+.check{width:30px;height:30px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;flex:none;font-size:15px;background:transparent;padding:0;font-weight:700}
+.check.done{background:var(--good);border-color:var(--good);color:#032015}
+.icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;flex:none;background:var(--card3)}
+.title{font-weight:650;letter-spacing:-.2px}
 .hint{font-size:13px;color:var(--dim);margin-top:2px}
-.seg{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.seg button{flex:1;padding:8px 6px;font-size:14px}
-.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:8px}
-.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
-.daynav{display:flex;align-items:center;justify-content:space-between;margin:6px 0 4px}
-.daynav button{width:42px;height:42px;padding:0;border-radius:50%}
-.big{font-size:36px;font-weight:700;letter-spacing:-1px;line-height:1.1}
-.tip{border-left:3px solid var(--warn);background:#2a2412;color:#f6e3a8;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
-.plan{border-left:3px solid var(--blue);background:#14202e;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
-.goodbox{border-left:3px solid var(--good);background:#11251a;border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
-.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0 4px}
-.strip button{padding:7px 0 6px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;color:var(--dim)}
-.strip button b{font-size:18px;line-height:1.2}
-.strip button.cur{outline:2px solid var(--accent);outline-offset:1px;color:var(--text)}
-.strip button.done{background:#173322;border-color:#2b6a44;color:var(--good)}
-.stat{background:var(--card2);border-radius:12px;padding:12px;flex:1;text-align:center}
-.stat b{display:block;font-size:22px}.stat small{color:var(--dim);font-size:12px}
+.seg{display:flex;gap:3px;margin-top:12px;padding:3px;background:var(--card2);border-radius:13px;border:1px solid var(--line)}
+.seg button{flex:1;padding:8px 4px;font-size:14px;background:none;border:none;border-radius:10px;color:var(--dim);box-shadow:none}
+.seg button.on{background:var(--card3);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.4);font-weight:650}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:12px}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.daynav{display:flex;align-items:center;justify-content:space-between;margin:4px 0 2px}
+.daynav button{width:40px;height:40px;padding:0;border-radius:50%;font-size:20px;color:var(--dim)}
+.big{font-size:34px;font-weight:750;letter-spacing:-1.2px;line-height:1.1}
+.tip,.plan,.goodbox{border-radius:14px;padding:11px 13px;font-size:14px;margin:10px 0;border:1px solid}
+.tip{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.2);color:#fde7ac}
+.plan{background:rgba(96,165,250,.08);border-color:rgba(96,165,250,.2);color:#cfe2ff}
+.goodbox{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.22);color:#c9f5e3}
+.tip button,.plan button{margin-left:6px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0 4px}
+.strip button{padding:8px 0 7px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--dim);background:var(--card);font-weight:600}
+.strip button b{font-size:18px;line-height:1.25}
+.strip button.cur{background:var(--card3);border-color:var(--accent);color:var(--text)}
+.strip button.done{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.3);color:var(--good)}
+.strip button.done b{font-size:16px}
+.hero{display:flex;align-items:center;gap:16px}
+.ring{position:relative;flex:none;display:grid;place-items:center}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)}
+.ring .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.05}
+.ring .in b{font-size:22px;font-weight:750;letter-spacing:-.5px;display:block}
+.ring .in small{font-size:11px;color:var(--dim);display:block}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+.mini{background:var(--card2);border-radius:14px;padding:9px 11px}
+.mini b{display:block;font-size:17px;font-weight:700;letter-spacing:-.3px}
+.mini small{font-size:11.5px;color:var(--dim)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px;flex:1;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:750;letter-spacing:-.5px}.stat small{color:var(--dim);font-size:12px}
 table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--dim);font-weight:500}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(14,17,22,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
-.tabs button{flex:1;background:none;border:none;color:var(--dim);font-size:11px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
-.tabs button span{font-size:22px}
-.tabs button.act{color:var(--accent)}
-.view{display:none}.view.act{display:block}
-ul.plain{margin:6px 0;padding-left:20px}ul.plain li{margin:4px 0}
-.ex{padding:12px 0;border-bottom:1px solid var(--line)}.ex:last-child{border:none;padding-bottom:2px}
-.ex .name{font-weight:600}.ex em{color:var(--accent);font-style:normal;font-weight:600;white-space:nowrap;font-size:14px}
-.sets{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
-.set{width:44px;height:38px;border-radius:10px;padding:0;font-size:14px;font-weight:600}
-.set.done{background:var(--good);border-color:var(--good);color:#04210f}
-.wt{width:92px;padding:8px;text-align:center}
-.last{font-size:13px;color:var(--blue);margin-top:6px}
-.food{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.food:last-child{border:none}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chip{font-size:13px;padding:6px 10px;border-radius:99px}
-.cl{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.cl:last-child{border:none}
-.cl .box{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:15px}
-.cl.done .box{background:var(--good);border-color:var(--good);color:#04210f}
-.cl.done .t{color:var(--dim);text-decoration:line-through}
-details.day{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:8px 0;overflow:hidden}
+td,th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--dim);font-weight:500;font-size:12.5px}
+tr:last-child td{border-bottom:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(10,12,16,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{flex:1;background:none;border:none;color:var(--faint);font-size:10.5px;font-weight:600;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:none}
+.tabs button span{font-size:21px;filter:grayscale(1) opacity(.55);transition:filter .2s,transform .2s}
+.tabs button.act{color:var(--text)}
+.tabs button.act span{filter:none;transform:translateY(-1px) scale(1.08)}
+.view{display:none}.view.act{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+ul.plain{margin:8px 0;padding-left:20px}ul.plain li{margin:5px 0}
+.ex{padding:14px 0;border-bottom:1px solid var(--line)}.ex:last-child{border:none;padding-bottom:2px}
+.ex .name{font-weight:650}.ex em{color:var(--accent2);font-style:normal;font-weight:650;white-space:nowrap;font-size:14px;background:rgba(255,138,61,.1);padding:2px 8px;border-radius:99px}
+.sets{display:flex;gap:7px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.set{min-width:56px;height:40px;border-radius:12px;padding:0 8px;font-size:13.5px;font-weight:650;color:var(--dim)}
+.set.done{background:var(--good);border-color:transparent;color:#032015}
+.wt{width:90px;padding:9px;text-align:center;font-weight:650}
+.last{font-size:13px;color:var(--blue);margin-top:8px}
+.food{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.food:last-child{border:none}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:13px;padding:7px 11px;border-radius:99px;background:var(--card2)}
+.cl{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.cl:last-child{border:none}
+.cl .box{width:26px;height:26px;border-radius:9px;border:2px solid var(--line2);display:grid;place-items:center;flex:none;font-size:14px;font-weight:800;transition:background .2s}
+.cl.done .box{background:var(--good);border-color:var(--good);color:#032015}
+.cl.done .t{color:var(--dim)}
+details.day{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:10px 0;overflow:hidden}
 details.day summary{list-style:none;padding:13px 14px;display:flex;align-items:center;gap:12px;cursor:pointer}
 details.day summary::-webkit-details-marker{display:none}
-details.day .in{padding:0 14px 12px}
-details.day.today{border-color:var(--accent)}
-.pill{font-size:12px;padding:3px 8px;border-radius:99px;background:var(--card2);color:var(--dim);white-space:nowrap}
-.pill.g{background:#173322;color:var(--good)}
-.photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.photos figure{margin:0;background:var(--card2);border-radius:12px;overflow:hidden;aspect-ratio:3/4;display:grid;place-items:center;position:relative}
+details.day .in{padding:0 16px 14px}
+details.day.today{border-color:rgba(255,138,61,.45)}
+details summary{list-style:none}details summary::-webkit-details-marker{display:none}
+.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--card3);color:var(--dim);white-space:nowrap;font-weight:600}
+.pill.g{background:rgba(52,211,153,.12);color:var(--good)}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.photos figure{margin:0;background:var(--card2);border-radius:14px;overflow:hidden;aspect-ratio:3/4;display:grid;place-items:center;position:relative}
 .photos img{width:100%;height:100%;object-fit:cover}
-.photos figcaption{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:99px;font-size:12px}
+.photos figcaption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600}
 .upl{display:flex;gap:8px;margin-top:6px}
-.upl label{flex:1;text-align:center;background:var(--card2);border:1px dashed var(--line);border-radius:12px;padding:12px 6px;font-size:14px;cursor:pointer}
+.upl label{flex:1;text-align:center;background:var(--card2);border:1.5px dashed var(--line2);border-radius:14px;padding:14px 6px;font-size:14px;cursor:pointer;font-weight:600;color:var(--dim)}
 .upl label.has{border-style:solid;border-color:var(--good);color:var(--good)}
-.rem{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.rem:last-child{border:none}
-.rem input[type=time]{width:112px;padding:7px}
-.sw{width:50px;height:30px;border-radius:99px;background:var(--card2);border:1px solid var(--line);position:relative;flex:none;padding:0}
-.sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--dim);transition:left .2s}
-.sw.on{background:var(--good);border-color:var(--good)}.sw.on::after{left:23px;background:#fff}
+.rem{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.rem:last-child{border:none}
+.rem input[type=time]{width:112px;padding:8px}
+.sw{width:51px;height:31px;border-radius:99px;background:var(--card3);border:none;position:relative;flex:none;padding:0;box-shadow:none}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.sw.on{background:var(--good)}.sw.on::after{left:22px}
 svg text{fill:var(--dim);font-size:11px}
-.timer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));background:#20262f;border:1px solid var(--accent);border-radius:99px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:10px;z-index:6;box-shadow:0 8px 30px rgba(0,0,0,.5);white-space:nowrap}
-.timer.show{display:flex}
-.timer b{font-size:20px;font-variant-numeric:tabular-nums}
-.toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:var(--good);color:#04210f;padding:10px 16px;border-radius:99px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;z-index:7}
-.toast.show{opacity:1}
+.timer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:rgba(28,32,40,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,138,61,.5);border-radius:99px;padding:7px 7px 7px 18px;display:none;align-items:center;gap:10px;z-index:6;box-shadow:0 12px 40px rgba(0,0,0,.55);white-space:nowrap}
+.timer.show{display:flex;animation:fade .2s}
+.timer #tLbl{color:var(--dim);font-size:14px;font-weight:600}
+.timer b{font-size:22px;font-variant-numeric:tabular-nums;font-weight:750}
+.toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%) translateY(8px);background:var(--text);color:#0a0c10;padding:11px 18px;border-radius:99px;font-weight:650;font-size:15px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap;z-index:7;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.seg button.stack{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12.5px;padding:7px 2px}.seg button.stack span{font-size:18px}
+.tint-o{background:rgba(255,138,61,.14)}.tint-g{background:rgba(52,211,153,.13)}.tint-b{background:rgba(96,165,250,.14)}.tint-v{background:rgba(167,139,250,.14)}.tint-y{background:rgba(251,191,36,.13)}
+.sumgrid{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
 </style>
 </head>
 <body>
@@ -120,11 +148,38 @@ svg text{fill:var(--dim);font-size:11px}
     <button id="next" aria-label="Next Day">›</button>
   </div>
   <div class="strip" id="strip"></div>
+  <div class="card" id="hero"></div>
   <div id="nudges"></div>
   <div id="session"></div>
   <div id="daily"></div>
   <label class="f">Notes (How You Felt, Cravings, Anything Else)</label>
   <textarea id="note" placeholder="Optional"></textarea>
+</section>
+
+<!-- FOOD -->
+<section class="view" id="v-food">
+  <div class="daynav">
+    <button id="fPrev" aria-label="Previous Day">‹</button>
+    <div style="text-align:center"><h1 id="fTitle">Food</h1><div class="sub" id="fDate"></div></div>
+    <button id="fNext" aria-label="Next Day">›</button>
+  </div>
+  <div class="card" id="fSum"></div>
+  <div class="card">
+    <div class="title">Add Food</div>
+    <div class="seg" id="mealPick"></div>
+    <label class="f">What Did You Eat? Write It Like You'd Say It</label>
+    <textarea id="fText" placeholder="2 eggs, 2 slices toast with butter, coffee with milk"></textarea>
+    <button class="on wide" id="fEst">Estimate Calories</button>
+    <div id="fPrev2"></div>
+    <div id="fSearch"></div>
+    <div id="fQuick"></div>
+    <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Add Manually (From A Label)</summary>
+      <div class="row" style="gap:6px;margin-top:8px"><input id="mName" placeholder="Food" style="flex:2"><input id="mCal" type="number" inputmode="numeric" placeholder="Cal" style="flex:1"><input id="mP" type="number" inputmode="numeric" placeholder="Protein g" style="flex:1"></div>
+      <button class="wide" id="mAdd">Add</button>
+    </details>
+  </div>
+  <div id="meals"></div>
+  <div class="hint" style="margin:10px 2px">Estimates use typical portions. Restaurant food is often 20–30% more than you'd guess, so round up when eating out.</div>
 </section>
 
 <!-- WEEK -->
@@ -189,6 +244,9 @@ svg text{fill:var(--dim);font-size:11px}
     <button class="on wide" id="mSave">Save Check-In</button>
   </div>
 
+  <h2>Your Weight By Week</h2>
+  <div class="card" id="wByWeek"></div>
+
   <div class="row" style="gap:8px">
     <div class="stat"><b id="dWeight">–</b><small>Weight Change</small></div>
     <div class="stat"><b id="dWaist">–</b><small>Waist Change</small></div>
@@ -217,6 +275,7 @@ svg text{fill:var(--dim);font-size:11px}
 
 <!-- REMINDERS -->
 <section class="view" id="v-rem">
+  <button class="small ghost" data-back="more" style="padding-left:0">‹ Back To Plan</button>
   <h1>Reminders</h1>
   <div class="sub">These go into your phone's Calendar, so they buzz even when this app is closed. Pick the times that work for you, then tap the button.</div>
   <div class="card" id="remList"></div>
@@ -241,6 +300,11 @@ svg text{fill:var(--dim);font-size:11px}
 <section class="view" id="v-more">
   <h1>The Plan</h1>
   <div class="sub">How love handles actually go away, and your settings.</div>
+  <div class="card">
+    <div class="title">☁️ Sync Laptop + Phone</div>
+    <div id="syncBox"></div>
+  </div>
+  <button class="wide" data-go="rem" style="padding:14px;text-align:left">🔔 Reminders <span class="sub">· gym, runs, check-in, protein, bedtime</span> ›</button>
   <div class="card"><div class="title">The Honest Math</div><div id="mathBox" class="hint" style="font-size:14px;color:var(--text)"></div></div>
   <div class="card">
     <div class="title">What Each Part Does</div>
@@ -286,9 +350,9 @@ svg text{fill:var(--dim);font-size:11px}
 
 <nav class="tabs">
   <button data-v="today" class="act"><span>✅</span>Today</button>
+  <button data-v="food"><span>🍽️</span>Food</button>
   <button data-v="week"><span>🗓️</span>Week</button>
   <button data-v="progress"><span>📈</span>Progress</button>
-  <button data-v="rem"><span>🔔</span>Reminders</button>
   <button data-v="more"><span>📋</span>Plan</button>
 </nav>
 <div class="toast" id="toast"></div>
@@ -348,7 +412,9 @@ if(!S.v2){ // moving over from the 30-day version: keep everything, start the Ju
 }
 S.settings={...DEF.settings,...S.settings};S.days=S.days||{};S.measures=S.measures||[];S.checks=S.checks||{};
 S.rem=S.rem||{};for(const k in REMDEF)S.rem[k]={on:REMDEF[k].on,time:REMDEF[k].time,...(S.rem[k]||{})};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage Full: Back Up Your Data')}};
+S.meals=S.meals||[];S.deleted=S.deleted||{};
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage Full: Back Up Your Data')}};
+const save=()=>{saveLocal();if(typeof syncPush==='function')syncPush()};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -376,7 +442,7 @@ const short=s=>fmt(s,{month:'short',day:'numeric'});
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1700)};
 
 /* ============================== day data ============================== */
-const getDay=s=>S.days[s]||(S.days[s]={});
+const getDay=s=>{const d=S.days[s]||(S.days[s]={});d.u=Date.now();return d};
 const slotFor=s=>S.days[s]?.slot||slotOfDate(s);
 const foods=d=>d.foods||[];
 const calTotal=d=>foods(d).reduce((a,f)=>a+(+f.cal||0),0);
@@ -443,6 +509,19 @@ $('tAdd').onclick=()=>{T.end+=15000;tick()};
 let cur=todayISO();
 if(cur<S.settings.start)cur=S.settings.start;
 
+const TINT={gym:'tint-o',run:'tint-b',rest:'tint-v'};
+function ring(pct,color,size,stroke,inner){const r=(size-stroke)/2,c=2*Math.PI*r,o=c*(1-Math.max(0,Math.min(1,pct)));
+  return '<div class="ring" style="width:'+size+'px;height:'+size+'px"><svg width="'+size+'" height="'+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="var(--card3)" stroke-width="'+stroke+'"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+o+'"/></svg><div class="in">'+inner+'</div></div>'}
+function renderHero(){
+  const mon=monday(cur),sc=weekScore(mon),d=S.days[cur]||{},cals=calTotal(d),tgt=calTarget(),prot=protTotal(d);
+  const W=weekWeights(),ks=Object.keys(W).sort(),wch=ks.length>=2?+(W[ks[ks.length-1]].weight-W[ks[0]].weight).toFixed(1):null;
+  const days=Math.max(0,diff(todayISO(),S.settings.goal));
+  $('hero').innerHTML='<div class="hero">'+ring(sc/8,sc>=6?'var(--good)':'var(--accent)',104,10,'<div><b>'+sc+'<span style="font-size:14px;color:var(--dim)">/8</span></b><small>This Week</small></div>')+
+    '<div class="minis"><div class="mini"><b>'+(cals?(tgt-cals).toLocaleString():tgt.toLocaleString())+'</b><small>'+(cals?(cals>tgt?'Cal Over':'Cal Left'):'Cal Goal')+'</small></div>'+
+    '<div class="mini"><b>'+Math.round(prot)+'<span style="font-size:12px;color:var(--dim)">/'+S.settings.protein+'g</span></b><small>Protein</small></div>'+
+    '<div class="mini"><b style="color:'+(wch<0?'var(--good)':'')+'">'+(wch==null?'–':(wch>0?'+':'')+wch)+'</b><small>Lb Change</small></div>'+
+    '<div class="mini"><b>'+days+'</b><small>Days To Goal</small></div></div></div>';
+}
 function nudges(){
   const t=todayISO(),now=new Date(),h=now.getHours(),out=[];
   if(cur!==t)return '';
@@ -465,7 +544,7 @@ function renderToday(){
   $('dayDate').textContent=fmt(cur)+' · Week '+wk+' of '+totalWeeks()+' · '+weekScore(mon)+'/8';
   $('prev').disabled=cur<=S.settings.start;$('next').disabled=cur>=t;
   $('strip').innerHTML=weekDates(mon).map(s=>{const p=PLAN[slotFor(s)];return '<button data-day="'+s+'" class="'+(s===cur?'cur ':'')+(sessDone(s)?'done':'')+'"'+(s>t||s<S.settings.start?' disabled':'')+'><span>'+fmt(s,{weekday:'short'})+'</span><b>'+(sessDone(s)?'✓':p.icon)+'</b></button>'}).join('');
-  $('nudges').innerHTML=nudges();
+  renderHero();$('nudges').innerHTML=nudges();
   $('session').innerHTML=sessionCard(cur);
   $('daily').innerHTML=dailyCards(cur);
   $('note').value=d.note||'';
@@ -480,7 +559,7 @@ function swapPicker(s){
 
 function sessionCard(s){
   const sl=slotFor(s),p=PLAN[sl],d=S.days[s]||{},swapped=sl!==slotOfDate(s);
-  let h='<div class="card"><div class="row"><div class="icon">'+p.icon+'</div><div class="grow"><div class="title">'+p.name+(swapped?' <span class="pill">'+DAYNAME[sl]+'\'s</span>':'')+'</div><div class="hint">Goal: '+p.goal+'</div></div>'+(sessDone(s)?'<div class="check done">✓</div>':'')+'</div>';
+  let h='<div class="card"><div class="row"><div class="icon '+TINT[p.type]+'">'+p.icon+'</div><div class="grow"><div class="title">'+p.name+(swapped?' <span class="pill">'+DAYNAME[sl]+'\'s</span>':'')+'</div><div class="hint">Goal: '+p.goal+'</div></div>'+(sessDone(s)?'<div class="check done">✓</div>':'')+'</div>';
   if(p.type==='gym'){
     const total=p.ex.reduce((a,id)=>a+EX[id].sets,0),did=p.ex.reduce((a,id)=>a+setsOf(d,id).filter(Boolean).length,0);
     h+='<div class="bar"><i style="width:'+(did/total*100)+'%"></i></div><div class="hint">'+did+' of '+total+' sets · warm up 5–10 min first · rest '+S.settings.rest+' sec between sets</div>';
@@ -519,21 +598,31 @@ function exRow(s,id,n){
 
 function dailyCards(s){
   const d=S.days[s]||{},st=S.settings,prot=protTotal(d),cals=calTotal(d),tgt=calTarget();
-  let h='<div class="card"><div class="row"><div class="icon">🍗</div><div class="grow"><div class="title">Protein</div><div class="hint">'+prot+' of '+st.protein+'g'+(prot>=st.protein?' · goal hit':'')+'</div></div><div class="check '+(prot>=st.protein?'done':'')+'">'+(prot>=st.protein?'✓':'')+'</div></div>'+
+  let h='<div class="card"><div class="row"><div class="icon tint-b">🍗</div><div class="grow"><div class="title">Protein</div><div class="hint">'+prot+' of '+st.protein+'g'+(prot>=st.protein?' · goal hit':'')+'</div></div><div class="check '+(prot>=st.protein?'done':'')+'">'+(prot>=st.protein?'✓':'')+'</div></div>'+
     '<div class="bar"><i style="width:'+Math.min(100,prot/st.protein*100)+'%"></i></div>'+
     '<div class="seg">'+[10,20,30,40].map(g=>'<button data-prot="'+g+'">+'+g+'g</button>').join('')+'<button data-prot="-10" class="small">−10</button></div></div>';
   const sl=d.sleep?Math.floor(d.sleep)+' hr '+Math.round((d.sleep%1)*60)+' min':'Not logged yet',slOk=(d.sleep||0)>=st.sleep;
-  h+='<div class="card"><div class="row"><div class="icon">😴</div><div class="grow"><div class="title">Sleep Last Night</div><div class="hint"><b style="color:var(--text)">'+sl+'</b> · goal '+st.sleep+'–9 hrs</div></div><div class="check '+(slOk?'done':'')+'">'+(slOk?'✓':'')+'</div></div>'+
+  h+='<div class="card"><div class="row"><div class="icon tint-v">😴</div><div class="grow"><div class="title">Sleep Last Night</div><div class="hint"><b style="color:var(--text)">'+sl+'</b> · goal '+st.sleep+'–9 hrs</div></div><div class="check '+(slOk?'done':'')+'">'+(slOk?'✓':'')+'</div></div>'+
     '<div class="row" style="gap:8px"><div class="grow"><label class="f">Went To Bed</label><input type="time" id="sBed" value="'+(d.bed||'')+'"></div><div class="grow"><label class="f">Woke Up</label><input type="time" id="sWake" value="'+(d.wake||'')+'"></div></div></div>';
-  const recent=recentFoods();
-  h+='<details class="card" style="padding:0"'+(foods(d).length?' open':'')+'><summary style="list-style:none;padding:14px;cursor:pointer"><div class="row"><div class="icon">🍽️</div><div class="grow"><div class="title">Calories <span class="pill">Optional</span></div><div class="hint">'+(cals?cals.toLocaleString()+' of '+tgt.toLocaleString()+(cals>tgt?' · over':' · '+(tgt-cals).toLocaleString()+' left'):'Target '+tgt.toLocaleString()+' · tap to log food')+'</div></div></div></summary><div style="padding:0 14px 14px">'+
-    '<div class="bar" style="margin-top:0"><i style="width:'+Math.min(100,cals/tgt*100)+'%;background:'+(cals>tgt?'var(--bad)':'var(--accent)')+'"></i></div>'+
-    '<div class="row" style="gap:6px;margin-top:10px"><input id="fName" placeholder="Food" style="flex:2"><input id="fCal" type="number" inputmode="numeric" placeholder="Cal" style="flex:1"><input id="fP" type="number" inputmode="numeric" placeholder="Protein g" style="flex:1"></div>'+
-    '<button class="on wide" id="fAdd">Add Food</button>'+
-    (recent.length?'<div class="hint" style="margin-top:10px">Tap To Add Again</div><div class="chips">'+recent.map((f,i)=>'<button class="chip" data-recent="'+i+'">'+esc(f.name)+' · '+f.cal+'</button>').join('')+'</div>':'')+
-    (foods(d).length?'<div style="margin-top:8px">'+foods(d).map((f,i)=>'<div class="food"><span class="grow">'+esc(f.name)+'</span><span class="sub">'+(f.p?f.p+'g · ':'')+f.cal+' cal</span><button class="small" data-delfood="'+i+'">✕</button></div>').join('')+'</div>':'')+
-    '</div></details>';
-  return h;
+  h+='<div class="card"><div class="row"><div class="icon tint-g">🍽️</div><div class="grow"><div class="title">Food</div><div class="hint">'+(cals?cals.toLocaleString()+' of '+tgt.toLocaleString()+' cal'+(cals>tgt?' · '+(cals-tgt).toLocaleString()+' over':' · '+(tgt-cals).toLocaleString()+' left'):'Goal '+tgt.toLocaleString()+' cal · nothing logged yet')+'</div></div></div>'+
+    '<div class="bar"><i style="width:'+Math.min(100,cals/tgt*100)+'%;background:'+(cals>tgt?'var(--bad)':'var(--accent)')+'"></i></div>'+
+    '<button class="wide" data-go="food">'+(cals?'Open Food Log':'Log What You Ate')+'</button></div>';
+  return weighCard(s)+h;
+}
+// ---- weekly weigh-in
+const weekWeights=()=>{const o={};sortedM().filter(m=>m.weight!=null&&m.weight!=='').forEach(m=>o[monday(m.date)]=m);return o}; // last weigh-in of each week
+function weighCard(s){
+  const W=weekWeights(),mon=monday(s),m=W[mon],prevMon=Object.keys(W).filter(k=>k<mon).sort().pop(),prev=prevMon?W[prevMon]:null;
+  if(m&&!weighEdit){const ch=prev?+(m.weight-prev.weight).toFixed(1):null;
+    return '<div class="card"><div class="row"><div class="icon tint-v">⚖️</div><div class="grow"><div class="title">This Week\'s Weight: '+m.weight+' lb</div><div class="hint">'+short(m.date)+(ch!=null?' · <b style="color:'+(ch<0?'var(--good)':ch>0?'var(--bad)':'var(--text)')+'">'+(ch>0?'+':'')+ch+' lb</b> vs last week':' · your starting point')+'</div></div><button class="small" data-weighedit="1">Edit</button></div></div>'}
+  return '<div class="card"><div class="row"><div class="icon tint-v">⚖️</div><div class="grow"><div class="title">Weekly Weigh-In</div><div class="hint">Once a week, morning, before eating.'+(prev?' Last: '+prev.weight+' lb ('+short(prev.date)+')':'')+'</div></div></div>'+
+    '<div class="row" style="gap:8px;margin-top:10px"><input type="number" step="0.1" inputmode="decimal" id="qWeight" placeholder="lb" value="'+(m?m.weight:'')+'"><button class="on" data-weighsave="1" style="flex:none">Save</button></div></div>';
+}
+let weighEdit=false;
+function saveWeight(date,w){
+  const old=S.measures.find(m=>m.date===date)||{date};
+  S.measures=S.measures.filter(m=>m.date!==date);S.measures.push({...old,weight:w,u:Date.now()});
+  S.settings.weight=w;save();
 }
 function recentFoods(){
   const seen=new Set(),out=[];
@@ -572,11 +661,12 @@ $('session').addEventListener('click',e=>{
 });
 $('session').addEventListener('change',e=>{const id=e.target.dataset.wt;if(!id)return;const d=getDay(cur);d.ex=d.ex||{};(d.ex[id]=d.ex[id]||{}).wt=e.target.value;save()});
 $('daily').addEventListener('click',e=>{
+  if(e.target.dataset.go)return show(e.target.dataset.go);
+  if(e.target.dataset.weighedit){weighEdit=true;renderToday();$('qWeight')?.focus();return}
+  if(e.target.dataset.weighsave){const w=+$('qWeight').value;if(!(w>50&&w<500))return toast('Enter Your Weight In lb');weighEdit=false;
+    const W=weekWeights()[monday(cur)];saveWeight(W?W.date:cur,w);renderToday();return toast('Weight Saved ⚖️')}
+  const t=e.target.closest('[data-prot]');if(!t)return;
   const d=getDay(cur),before=weekScore(monday(cur));
-  if(e.target.id==='fAdd'){const name=$('fName').value.trim(),cal=$('fCal').value,pr=$('fP').value;if(!name||!cal)return toast('Add A Food Name And Calories');(d.foods=d.foods||[]).push({name,cal:+cal,p:+pr||0});return after(before)}
-  const t=e.target.closest('[data-prot],[data-recent],[data-delfood]');if(!t)return;
-  if(t.dataset.recent){const f=recentFoods()[+t.dataset.recent];(d.foods=d.foods||[]).push({...f})}
-  if(t.dataset.delfood)d.foods.splice(+t.dataset.delfood,1);
   if(t.dataset.prot)d.protein=Math.max(0,(d.protein||0)+Number(t.dataset.prot));
   after(before);
   if(protTotal(d)>=S.settings.protein&&t.dataset.prot)toast('Protein Goal Hit 🍗');
@@ -587,7 +677,7 @@ $('daily').addEventListener('change',e=>{
   if(d.bed&&d.wake){const m=t=>{const[h,mm]=t.split(':').map(Number);return h*60+mm};let mins=m(d.wake)-m(d.bed);if(mins<=0)mins+=1440;d.sleep=Math.round(mins/60*100)/100}else d.sleep=0;
   save();renderToday();
 });
-$('daily').addEventListener('keydown',e=>{if(e.key==='Enter'&&['fName','fCal','fP'].includes(e.target.id))$('fAdd').click()});
+$('daily').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='qWeight')document.querySelector('[data-weighsave]').click()});
 $('note').addEventListener('input',e=>{getDay(cur).note=e.target.value;save()});
 $('prev').onclick=()=>{cur=addDays(cur,-1);renderToday()};
 $('next').onclick=()=>{cur=addDays(cur,1);renderToday()};
@@ -607,13 +697,13 @@ function renderWeek(){
     let body='<div class="hint" style="margin-bottom:6px">Goal: '+p.goal+'</div>';
     if(p.type==='gym')body+=p.ex.map((id,j)=>{const e=EX[id];return '<div class="ex"><div class="row between"><span class="name">'+(j+1)+'. '+e.n+'</span><em>'+e.sets+' × '+e.reps+'</em></div><div class="hint">'+e.how+'</div></div>'}).join('');
     else if(p.type==='run')body+='<ul class="plain" style="font-size:14px">'+p.tips.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(p.alt?'<div class="hint">'+p.alt+'</div>':'');
-    return '<details class="day'+(s===t?' today':'')+'"'+(s===t?' open':'')+'><summary><div class="icon">'+p.icon+'</div><div class="grow"><div class="title">'+DAYNAME[k]+'</div><div class="hint">'+p.name+(p.type==='gym'?' · '+p.ex.length+' exercises':'')+'</div></div>'+(done?'<span class="pill g">✓ Done</span>':s===t?'<span class="pill">Today</span>':'')+'</summary><div class="in">'+body+'</div></details>';
+    return '<details class="day'+(s===t?' today':'')+'"'+(s===t?' open':'')+'><summary><div class="icon '+TINT[p.type]+'">'+p.icon+'</div><div class="grow"><div class="title">'+DAYNAME[k]+'</div><div class="hint">'+p.name+(p.type==='gym'?' · '+p.ex.length+' exercises':'')+'</div></div>'+(done?'<span class="pill g">✓ Done</span>':s===t?'<span class="pill">Today</span>':'')+'</summary><div class="in">'+body+'</div></details>';
   }).join('');
 }
 $('checklist').addEventListener('click',e=>{
   const r=e.target.closest('[data-ck]');if(!r)return;const k=r.dataset.ck,x=checklist(wMon).find(c=>c.k===k);
   if(x.auto)return toast('Already Logged In Today');
-  const m=S.checks[wMon]=S.checks[wMon]||{};m[k]=!m[k];save();renderWeek();
+  const m=S.checks[wMon]=S.checks[wMon]||{};m[k]=!m[k];m.u=Date.now();save();renderWeek();
   if(weekScore(wMon)===8)toast('Perfect Week 🔥');
 });
 $('wPrev').onclick=()=>{wMon=addDays(wMon,-7);renderWeek()};
@@ -670,7 +760,7 @@ function renderProgress(){
   const sel=$('exPick').value||'bench';
   $('exPick').innerHTML=used.map(id=>'<option value="'+id+'"'+(id===sel?' selected':'')+'>'+EX[id].n+'</option>').join('');
   strChart(sel);
-  renderLifts();renderBlocks();renderPhotos();
+  renderWByWeek();renderLifts();renderBlocks();renderPhotos();
 }
 // heaviest weight per exercise per week
 function liftWeeks(){
@@ -765,19 +855,19 @@ $('mSave').onclick=async()=>{
   if(!date||(!w&&!wa&&!b&&fitSel==null&&lhSel==null&&!photoDraft.front&&!photoDraft.side))return toast('Enter At Least One Thing');
   const old=S.measures.find(m=>m.date===date)||{};
   S.measures=S.measures.filter(m=>m.date!==date);
-  S.measures.push({date,weight:w?+w:old.weight??null,waist:wa?+wa:old.waist??null,belt:b?+b:old.belt??null,fit:fitSel??old.fit??null,lh:lhSel??old.lh??null});
+  S.measures.push({date,weight:w?+w:old.weight??null,waist:wa?+wa:old.waist??null,belt:b?+b:old.belt??null,fit:fitSel??old.fit??null,lh:lhSel??old.lh??null,u:Date.now()});
   if(w)S.settings.weight=+w;
-  for(const v of ['front','side'])if(photoDraft[v])await pPut(date+':'+v,photoDraft[v]);
+  for(const v of ['front','side'])if(photoDraft[v]){await pPut(date+':'+v,photoDraft[v]);syncPhotoUp(date+':'+v,photoDraft[v])}
   save();['mWeight','mWaist','mBelt'].forEach(id=>$(id).value='');fitSel=lhSel=null;photoDraft={};renderProgress();toast('Check-In Saved 📏');
 };
-$('mTable').addEventListener('click',async e=>{const d=e.target.dataset.del;if(!d||!confirm('Delete this check-in and its photos?'))return;S.measures=S.measures.filter(m=>m.date!==d);await pDel(d+':front');await pDel(d+':side');save();renderProgress()});
+$('mTable').addEventListener('click',async e=>{const d=e.target.dataset.del;if(!d||!confirm('Delete this check-in and its photos?'))return;S.measures=S.measures.filter(m=>m.date!==d);S.deleted['m:'+d]=Date.now();for(const v of ['front','side']){await pDel(d+':'+v);syncPhotoDel(d+':'+v)}save();renderProgress()});
 
 /* ============================== REMINDERS ============================== */
 function renderRem(){
   $('remList').innerHTML=Object.entries(REMDEF).map(([k,r])=>'<div class="rem"><button class="sw '+(S.rem[k].on?'on':'')+'" data-sw="'+k+'" aria-label="'+r.t+'"></button><div class="grow"><div class="title">'+r.t+'</div><div class="hint">'+r.h+'</div></div><input type="time" data-rt="'+k+'" value="'+S.rem[k].time+'"></div>').join('');
 }
-$('remList').addEventListener('click',e=>{const k=e.target.dataset.sw;if(!k)return;S.rem[k].on=!S.rem[k].on;save();renderRem()});
-$('remList').addEventListener('change',e=>{const k=e.target.dataset.rt;if(!k||!e.target.value)return;S.rem[k].time=e.target.value;save()});
+$('remList').addEventListener('click',e=>{const k=e.target.dataset.sw;if(!k)return;S.rem[k].on=!S.rem[k].on;S.ru=Date.now();save();renderRem()});
+$('remList').addEventListener('change',e=>{const k=e.target.dataset.rt;if(!k||!e.target.value)return;S.rem[k].time=e.target.value;S.ru=Date.now();save()});
 function icsText(){
   const st=S.settings,t=todayISO(),from=t>st.start?t:st.start,until=st.goal.replace(/-/g,'')+'T235959';
   const E=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
@@ -817,13 +907,14 @@ function renderMore(){
     'The scale jumps 1–3 lb from day to day with water and salt. Trust the trend over weeks, your belt, your jeans and your photos. If nothing moves for 3 weeks in a row, lower your calories by 150.';
   $('setStart').value=st.start;$('setGoal').value=st.goal;$('setWeight').value=st.weight;$('setTarget').value=st.target;
   $('setProtein').value=st.protein;$('setCal').value=st.calories;$('setCal').placeholder='Auto: '+autoCal();$('setSleep').value=st.sleep;$('setRest').value=st.rest;
+  renderSync();
   $('calHint').textContent='Leave calories blank to use the automatic number ('+autoCal().toLocaleString()+'), worked out from your weight. Protein: about 0.8g per lb of body weight is plenty.';
 }
 $('setSave').onclick=()=>{
   const st=S.settings;
   st.start=$('setStart').value||st.start;st.goal=$('setGoal').value||st.goal;
   st.weight=+$('setWeight').value||st.weight;st.target=$('setTarget').value;
-  st.protein=+$('setProtein').value||st.protein;st.calories=$('setCal').value;st.sleep=+$('setSleep').value||st.sleep;st.rest=+$('setRest').value||st.rest;
+  st.protein=+$('setProtein').value||st.protein;st.calories=$('setCal').value;st.sleep=+$('setSleep').value||st.sleep;st.rest=+$('setRest').value||st.rest;S.su=Date.now();
   save();renderMore();toast('Settings Saved');
 };
 $('exportBtn').onclick=async()=>{
@@ -833,23 +924,620 @@ $('exportBtn').onclick=async()=>{
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{
   try{const d=JSON.parse(await e.target.files[0].text());if(!d.days)throw 0;const ph=d.photos||{};delete d.photos;S=d;S.v2=1;
-    S.settings={...DEF.settings,...S.settings};S.measures=S.measures||[];S.checks=S.checks||{};S.rem=S.rem||{};for(const k in REMDEF)S.rem[k]={on:REMDEF[k].on,time:REMDEF[k].time,...(S.rem[k]||{})};
+    S.settings={...DEF.settings,...S.settings};S.measures=S.measures||[];S.checks=S.checks||{};S.meals=S.meals||[];S.deleted=S.deleted||{};S.su=S.ru=S.mu=Date.now();S.rem=S.rem||{};for(const k in REMDEF)S.rem[k]={on:REMDEF[k].on,time:REMDEF[k].time,...(S.rem[k]||{})};
     for(const k in ph)await pPut(k,ph[k]);save();toast('Restored');show('today')}catch(_){toast('That File Didn\'t Work')}
 };
+
+/* ============================== FOOD ============================== */
+// name | serving | unit | qty of unit in serving | grams | cal | protein | other names
+const FOOD_RAW=`egg|1 large egg|ea|1|50|72|6.3|eggs,boiled egg,fried egg,hard boiled egg,poached egg
+egg white|1 large egg white|ea|1|33|17|3.6|egg whites
+scrambled eggs|2 eggs cooked in butter|ea|2|120|200|13|scrambled egg
+omelette|3-egg omelette with cheese|ea|1|200|330|23|omelet,cheese omelette
+whole milk|1 cup|cup|1|244|149|7.7|milk
+2% milk|1 cup|cup|1|244|122|8.1|reduced fat milk,2 percent milk
+skim milk|1 cup|cup|1|245|83|8.3|fat free milk,nonfat milk
+oat milk|1 cup|cup|1|240|120|3|
+almond milk|1 cup unsweetened|cup|1|240|30|1|
+chocolate milk|1 cup|cup|1|250|190|8|
+greek yogurt|1 container plain nonfat (170g)|ea|1|170|100|17|plain greek yogurt,nonfat greek yogurt
+flavored greek yogurt|1 container (150g)|ea|1|150|130|12|vanilla greek yogurt,strawberry greek yogurt
+yogurt|1 cup plain|cup|1|245|150|8.5|regular yogurt
+cottage cheese|1/2 cup|cup|0.5|113|110|12|
+cheddar cheese|1 slice (1 oz)|slice|1|28|115|7|cheese,cheddar,swiss cheese
+american cheese|1 slice|slice|1|21|70|3.5|kraft single
+mozzarella|1 oz|oz|1|28|85|6|mozzarella cheese
+shredded cheese|1/4 cup|cup|0.25|28|110|7|
+string cheese|1 stick|ea|1|28|80|7|
+parmesan|1 tbsp grated|tbsp|1|5|21|1.9|parmesan cheese,parm
+cream cheese|1 tbsp|tbsp|1|15|50|0.9|
+butter|1 tbsp|tbsp|1|14|102|0.1|
+heavy cream|1 tbsp|tbsp|1|15|51|0.4|cream
+half and half|1 tbsp|tbsp|1|15|20|0.5|
+creamer|1 tbsp|tbsp|1|15|35|0|coffee creamer
+sour cream|1 tbsp|tbsp|1|12|24|0.3|
+whey protein|1 scoop|scoop|1|31|120|24|protein shake,protein powder,whey,shake
+premade protein shake|1 bottle|bottle|1|325|160|30|premier protein,fairlife shake,core power
+protein bar|1 bar|ea|1|60|210|20|quest bar,barebells,one bar
+ice cream|1/2 cup|cup|0.5|66|137|2.3|
+chicken breast|4 oz cooked|oz|4|112|187|35|chicken,grilled chicken,baked chicken
+chicken thigh|1 thigh cooked|ea|1|90|210|24|chicken thighs
+rotisserie chicken|3 oz|oz|3|85|170|23|
+chicken nuggets|6 nuggets|ea|6|96|280|14|nuggets,mcnuggets
+chicken tenders|3 tenders|ea|3|150|400|25|chicken strips,tenders,chicken fingers
+chicken wings|6 wings|ea|6|180|540|48|wings,buffalo wings
+fried chicken|1 piece|ea|1|140|360|28|
+ground beef|4 oz cooked (85% lean)|oz|4|112|280|28|beef,hamburger meat,mince
+steak|6 oz cooked|oz|6|170|400|46|sirloin,ribeye,beef steak
+ground turkey|4 oz cooked|oz|4|112|230|31|turkey mince
+deli turkey|2 oz|oz|2|56|60|11|turkey,turkey slices,turkey breast
+deli ham|2 oz|oz|2|56|70|10|ham
+bacon|1 slice|slice|1|8|43|3|
+sausage|1 link|ea|1|25|85|4.5|breakfast sausage,sausage link,sausages
+pork chop|1 chop cooked|ea|1|145|290|39|pork
+salmon|4 oz cooked|oz|4|112|233|25|
+tuna|1 can drained|can|1|142|160|35|canned tuna,tuna can
+shrimp|4 oz cooked|oz|4|112|112|27|prawns
+white fish|4 oz cooked|oz|4|112|145|30|tilapia,cod,fish
+hot dog|1 hot dog with bun|ea|1|98|290|10|
+pepperoni|10 slices|slice|10|20|100|4.5|
+meatballs|4 meatballs|ea|4|112|280|18|meatball
+beef jerky|1 oz|oz|1|28|80|13|jerky
+tofu|1/2 cup firm|cup|0.5|126|180|20|
+white rice|1 cup cooked|cup|1|158|205|4.3|rice
+brown rice|1 cup cooked|cup|1|195|216|5|
+fried rice|1 cup|cup|1|200|330|8|
+pasta|1 cup cooked|cup|1|140|220|8|spaghetti,noodles,penne,macaroni
+bread|1 slice|slice|1|30|80|3|toast,white bread,wheat bread,whole wheat bread,sourdough
+bagel|1 bagel|ea|1|105|280|11|
+english muffin|1 muffin|ea|1|57|130|4.5|
+tortilla|1 flour tortilla (8 in)|ea|1|49|145|4|wrap,flour tortilla
+corn tortilla|1 tortilla|ea|1|26|55|1.4|
+bun|1 hamburger bun|ea|1|52|140|5|hamburger bun,hot dog bun
+oatmeal|1 cup cooked|cup|1|234|160|6|porridge
+oats|1/2 cup dry|cup|0.5|40|150|5|rolled oats,dry oats,overnight oats
+cereal|1 cup|cup|1|30|120|2.5|cheerios,corn flakes,frosted flakes
+granola|1/2 cup|cup|0.5|60|280|6|
+pancakes|1 pancake (6 in)|ea|1|77|175|5|pancake
+waffle|1 waffle|ea|1|75|220|6|waffles,eggo
+french toast|1 slice|slice|1|65|150|5|
+potato|1 medium baked|ea|1|173|160|4.3|baked potato,potatoes
+sweet potato|1 medium|ea|1|130|112|2|
+mashed potatoes|1 cup|cup|1|210|240|4|
+french fries|1 medium order|serving|1|117|365|4|fries,chips side
+hash browns|1 cup|cup|1|156|330|3|hashbrowns,hash brown
+quinoa|1 cup cooked|cup|1|185|222|8|
+couscous|1 cup cooked|cup|1|157|176|6|
+croissant|1 croissant|ea|1|57|230|4.7|
+muffin|1 bakery muffin|ea|1|113|420|6|blueberry muffin
+crackers|5 crackers|ea|5|16|80|1|
+potato chips|1 oz bag|oz|1|28|150|2|chips,crisps
+tortilla chips|1 oz|oz|1|28|140|2|nachos chips
+popcorn|3 cups popped|cup|3|24|95|3|
+pretzels|1 oz|oz|1|28|108|3|
+rice cakes|1 cake|ea|1|9|35|0.7|rice cake
+granola bar|1 bar|ea|1|42|190|3|nature valley,kind bar
+trail mix|1/4 cup|cup|0.25|38|175|5|
+banana|1 medium|ea|1|118|105|1.3|bananas
+apple|1 medium|ea|1|182|95|0.5|apples
+orange|1 medium|ea|1|131|62|1.2|oranges,clementine
+strawberries|1 cup|cup|1|152|50|1|strawberry
+blueberries|1 cup|cup|1|148|85|1.1|blueberry,berries
+grapes|1 cup|cup|1|151|104|1.1|
+watermelon|1 cup diced|cup|1|152|46|0.9|
+pineapple|1 cup|cup|1|165|82|0.9|
+mango|1 cup|cup|1|165|99|1.4|
+avocado|1/2 avocado|ea|0.5|100|160|2|avocados
+guacamole|2 tbsp|tbsp|2|30|50|0.6|guac
+raisins|1/4 cup|cup|0.25|40|120|1.2|
+broccoli|1 cup|cup|1|91|31|2.5|
+spinach|1 cup raw|cup|1|30|7|0.9|
+salad|2 cups greens|cup|2|85|15|1.2|lettuce,mixed greens,side salad,greens
+carrots|1 medium|ea|1|61|25|0.6|carrot,baby carrots
+tomato|1 medium|ea|1|123|22|1.1|tomatoes
+cucumber|1/2 cucumber|ea|0.5|150|23|1|
+green beans|1 cup|cup|1|125|35|2|
+corn|1 cup|cup|1|145|125|4.7|
+peas|1 cup|cup|1|160|125|8|
+bell pepper|1 medium|ea|1|119|30|1|peppers,pepper
+onion|1/2 cup chopped|cup|0.5|80|32|0.9|onions
+mushrooms|1 cup|cup|1|70|15|2|
+vegetables|1 cup mixed|cup|1|150|80|4|veggies,mixed vegetables,roasted vegetables
+black beans|1/2 cup|cup|0.5|86|114|7.6|beans,pinto beans
+chickpeas|1/2 cup|cup|0.5|82|134|7.3|
+lentils|1 cup cooked|cup|1|198|230|18|
+hummus|2 tbsp|tbsp|2|30|70|2|
+peanut butter|1 tbsp|tbsp|1|16|95|3.5|pb,almond butter
+almonds|1 oz (about 23)|oz|1|28|164|6|
+mixed nuts|1 oz|oz|1|28|170|5|nuts,cashews,peanuts
+olive oil|1 tbsp|tbsp|1|14|119|0|oil,cooking oil
+mayonnaise|1 tbsp|tbsp|1|14|94|0.1|mayo
+ketchup|1 tbsp|tbsp|1|17|20|0.2|
+mustard|1 tsp|tsp|1|5|3|0.2|
+ranch|2 tbsp|tbsp|2|30|130|0.4|ranch dressing,dressing,salad dressing
+bbq sauce|2 tbsp|tbsp|2|36|60|0|barbecue sauce
+hot sauce|1 tsp|tsp|1|5|0|0|sriracha,buffalo sauce
+honey|1 tbsp|tbsp|1|21|64|0|
+maple syrup|1 tbsp|tbsp|1|20|52|0|syrup
+jam|1 tbsp|tbsp|1|20|56|0|jelly
+sugar|1 tsp|tsp|1|4|16|0|
+salsa|2 tbsp|tbsp|2|32|10|0.5|
+soy sauce|1 tbsp|tbsp|1|16|9|1.3|
+nutella|1 tbsp|tbsp|1|19|100|1|
+chocolate|1 oz|oz|1|28|150|2|dark chocolate,candy bar
+cookie|1 medium cookie|ea|1|30|140|1.5|cookies
+donut|1 glazed donut|ea|1|60|240|3|doughnut,donuts
+brownie|1 brownie|ea|1|56|230|3|
+cake|1 slice|slice|1|80|300|3|
+coffee|1 cup black|cup|1|240|2|0.3|black coffee,americano,espresso,cold brew
+latte|16 oz with 2% milk|ea|1|473|190|13|
+cappuccino|16 oz|ea|1|473|130|8|
+flavored latte|16 oz (vanilla, caramel, mocha)|ea|1|473|250|12|mocha,caramel latte,vanilla latte,frappuccino
+orange juice|1 cup|cup|1|248|112|1.7|oj,juice,apple juice
+soda|1 can (12 oz)|can|1|355|140|0|coke,pepsi,sprite,dr pepper,pop
+diet soda|1 can|can|1|355|0|0|diet coke,coke zero,zero sugar soda,pepsi zero
+sports drink|20 oz bottle|bottle|1|591|140|0|gatorade,powerade
+energy drink|1 can|can|1|473|210|0|red bull,monster
+zero sugar energy drink|1 can|can|1|473|10|0|celsius,sugar free red bull,ghost energy
+smoothie|16 oz fruit smoothie|ea|1|473|250|4|
+tea|1 cup|cup|1|240|2|0|green tea,unsweetened iced tea
+sweet tea|16 oz|ea|1|473|180|0|
+water|1 glass|cup|1|240|0|0|sparkling water
+cheeseburger|1 burger|ea|1|200|540|30|burger,hamburger
+big mac|1 burger|ea|1|219|590|25|
+pizza|1 slice (14 in pizza)|slice|1|107|285|12|cheese pizza
+pepperoni pizza|1 slice|slice|1|111|310|13|
+burrito|1 chicken burrito|ea|1|350|650|35|chipotle burrito
+burrito bowl|1 chicken bowl|ea|1|500|650|45|chipotle bowl,chipotle burrito bowl
+breakfast burrito|1 burrito|ea|1|250|550|25|
+taco|1 taco|ea|1|100|200|9|tacos
+quesadilla|1 chicken quesadilla|ea|1|200|530|30|
+nachos|1 plate|serving|1|300|800|25|
+turkey sandwich|1 sandwich|ea|1|220|400|25|sandwich,ham sandwich,deli sandwich
+footlong sub|1 footlong|ea|1|450|800|45|subway,sub,hoagie
+grilled cheese|1 sandwich|ea|1|150|440|17|
+peanut butter and jelly|1 sandwich|ea|1|100|350|12|pbj,pb&j,pb and j
+chicken sandwich|1 sandwich|ea|1|200|450|28|chick-fil-a sandwich,chick fil a sandwich,crispy chicken sandwich
+breakfast sandwich|1 egg & cheese with meat|ea|1|170|450|20|egg mcmuffin,mcmuffin,bacon egg and cheese
+avocado toast|1 slice|ea|1|130|260|6|
+caesar salad|1 bowl with chicken|ea|1|300|450|35|
+chicken salad|1 bowl, greens + grilled chicken|ea|1|350|380|35|salad with chicken,grilled chicken salad
+mac and cheese|1 cup|cup|1|200|380|14|macaroni and cheese
+lasagna|1 piece|ea|1|250|380|22|
+spaghetti and meatballs|1.5 cups pasta + 3 meatballs|ea|1|400|650|30|spaghetti with meatballs
+spaghetti with meat sauce|1.5 cups|ea|1|350|500|25|spaghetti bolognese,pasta with meat sauce,bolognese
+chicken stir fry|1 plate|ea|1|350|450|35|stir fry
+sushi roll|1 roll (8 pieces)|ea|1|220|330|12|sushi,california roll,spicy tuna roll
+ramen|1 bowl|ea|1|500|500|20|instant ramen,ramen noodles
+pho|1 bowl|ea|1|700|450|30|
+soup|1 cup|cup|1|245|150|8|chicken noodle soup
+chili|1 cup|cup|1|253|260|20|
+poke bowl|1 bowl|ea|1|450|600|35|poke
+acai bowl|1 bowl|ea|1|400|500|7|açaí bowl
+chicken and rice|1 plate (5 oz chicken + 1 cup rice)|ea|1|300|420|45|chicken rice bowl
+protein pancakes|3 pancakes|ea|1|180|330|25|kodiak pancakes
+orange chicken|1 cup|cup|1|150|490|20|
+general tso's chicken|1 cup|cup|1|150|500|21|general tso chicken,general tsos chicken,general tso
+kung pao chicken|1 cup|cup|1|160|430|26|kung pao
+sesame chicken|1 cup|cup|1|150|500|20|
+sweet and sour chicken|1 cup|cup|1|150|460|17|sweet and sour pork
+beef and broccoli|1 cup|cup|1|200|340|23|broccoli beef
+mongolian beef|1 cup|cup|1|180|460|26|
+lo mein|1 cup|cup|1|200|400|14|chow mein,chicken lo mein,beef lo mein
+egg roll|1 egg roll|ea|1|90|200|6|egg rolls
+spring roll|1 fried spring roll|ea|1|65|150|3|spring rolls
+fresh spring roll|1 roll|ea|1|100|110|5|summer roll,summer rolls,rice paper roll
+crab rangoon|4 pieces|ea|4|80|280|7|crab rangoons
+dumplings|6 dumplings|ea|6|170|350|15|potstickers,gyoza,dumpling,momo,momos
+bao|1 pork bun|ea|1|90|230|9|bao bun,steamed bun,char siu bao,pork bun
+dim sum|1 basket (3–4 pieces)|serving|1|100|200|8|siu mai,shumai,har gow
+mapo tofu|1 cup|cup|1|240|330|18|
+hot and sour soup|1 cup|cup|1|240|90|6|
+wonton soup|1 bowl|ea|1|450|250|15|
+egg drop soup|1 cup|cup|1|240|70|3|
+panda express plate|1 plate (2 entrees + side)|ea|1|500|1000|40|panda plate
+teriyaki chicken|1 plate with rice|ea|1|400|650|38|chicken teriyaki,teriyaki bowl
+chicken katsu|1 plate with rice|ea|1|400|800|35|katsu,tonkatsu
+japanese curry|1 plate with rice|ea|1|450|750|20|katsu curry,curry rice
+sashimi|6 pieces|ea|6|120|170|28|
+nigiri|2 pieces|ea|2|70|120|7|
+miso soup|1 bowl|ea|1|240|40|3|
+edamame|1 cup in pods|cup|1|155|190|17|
+udon|1 bowl|ea|1|550|450|15|udon noodles
+tempura|4 pieces|ea|4|120|300|10|shrimp tempura
+onigiri|1 rice ball|ea|1|110|180|4|rice ball
+donburi|1 bowl|ea|1|450|700|30|gyudon,oyakodon,katsudon
+bibimbap|1 bowl|ea|1|500|600|25|
+bulgogi|1 cup|cup|1|150|320|26|beef bulgogi
+korean fried chicken|5 pieces|ea|5|200|600|35|
+kimchi|1/2 cup|cup|0.5|75|11|1|
+japchae|1 cup|cup|1|150|300|7|
+tteokbokki|1 cup|cup|1|200|380|6|rice cakes spicy,topokki
+kimchi fried rice|1 plate|ea|1|300|500|14|
+korean bbq|1 plate of meat (6 oz)|ea|1|170|450|38|galbi,kalbi,samgyeopsal
+pad thai|1 plate|ea|1|400|700|28|
+thai curry|1 cup (green, red, panang)|cup|1|240|380|20|green curry,red curry,panang curry,massaman curry,yellow curry
+pad see ew|1 plate|ea|1|400|650|25|drunken noodles,pad kee mao
+thai fried rice|1 plate|ea|1|350|550|18|khao pad,pineapple fried rice
+tom yum|1 bowl|ea|1|400|180|15|tom yum soup,tom kha,tom kha gai
+mango sticky rice|1 serving|ea|1|200|450|5|
+larb|1 cup|cup|1|150|250|22|laab
+papaya salad|1 plate|ea|1|200|120|3|som tum
+satay|4 skewers with peanut sauce|ea|4|150|400|30|chicken satay
+banh mi|1 sandwich|ea|1|250|550|25|
+vermicelli bowl|1 bowl|ea|1|500|600|25|bun bowl,bun thit nuong
+chicken adobo|1 cup|cup|1|200|400|30|adobo,pork adobo
+lumpia|3 pieces|ea|3|90|250|8|
+pancit|1 cup|cup|1|180|300|12|
+spam musubi|1 piece|ea|1|130|300|9|musubi
+loco moco|1 plate|ea|1|500|900|35|
+kalua pork|1 cup|cup|1|140|350|30|kalua pig
+plate lunch|1 plate (meat, 2 rice, mac salad)|ea|1|600|1100|40|hawaiian plate lunch
+macaroni salad|1/2 cup|cup|0.5|110|280|3|mac salad
+spam|1 slice (2 oz)|ea|1|56|180|7|
+shave ice|1 regular|ea|1|300|250|0|shaved ice
+malasada|1 malasada|ea|1|70|250|4|malasadas
+butter chicken|1 cup|cup|1|240|440|30|murgh makhani
+chicken tikka masala|1 cup|cup|1|240|400|30|tikka masala
+chicken curry|1 cup|cup|1|240|330|28|curry,indian curry,chicken korma,korma,vindaloo,chicken vindaloo
+chicken tikka|6 pieces|ea|6|150|250|35|tandoori chicken
+chana masala|1 cup|cup|1|240|290|12|chickpea curry,chole
+dal|1 cup|cup|1|240|230|13|daal,dal tadka,lentil curry,dal makhani
+palak paneer|1 cup|cup|1|240|380|17|saag paneer,paneer,saag
+paneer tikka masala|1 cup|cup|1|240|450|18|paneer butter masala,shahi paneer
+aloo gobi|1 cup|cup|1|200|200|5|
+biryani|1 plate|ea|1|350|600|25|chicken biryani,lamb biryani
+naan|1 piece|ea|1|90|260|8|garlic naan,butter naan
+roti|1 roti|ea|1|40|120|3|chapati
+paratha|1 paratha|ea|1|80|260|5|aloo paratha
+samosa|1 samosa|ea|1|100|260|5|samosas
+pakora|5 pieces|ea|5|100|250|6|pakoras,bhaji,onion bhaji
+basmati rice|1 cup cooked|cup|1|160|210|4.4|jeera rice,pulao
+raita|1/2 cup|cup|0.5|120|80|4|
+lassi|1 glass|ea|1|250|220|8|mango lassi
+dosa|1 masala dosa|ea|1|200|400|8|masala dosa
+idli|2 idli|ea|2|80|120|4|
+chai|1 cup with milk and sugar|cup|1|240|120|4|masala chai,chai latte
+gulab jamun|2 pieces|ea|2|80|300|3|
+enchiladas|2 enchiladas|ea|2|300|560|28|enchilada
+fajitas|1 plate with 3 tortillas|ea|1|450|800|45|chicken fajitas,steak fajitas
+tamale|1 tamale|ea|1|140|290|9|tamales
+carne asada|4 oz|oz|4|112|260|30|
+carnitas|4 oz|oz|4|112|300|26|
+street tacos|3 tacos|ea|3|300|550|28|tacos al pastor,al pastor,al pastor tacos
+chips and salsa|1 basket|serving|1|85|430|6|
+elote|1 ear|ea|1|150|300|7|mexican street corn
+churro|1 churro|ea|1|50|200|2|churros
+refried beans|1/2 cup|cup|0.5|120|120|7|
+mexican rice|1 cup|cup|1|190|260|5|spanish rice
+queso|1/4 cup|cup|0.25|60|160|6|queso dip
+gyro|1 gyro wrap|ea|1|300|650|30|gyros,doner,doner kebab,döner
+shawarma|1 wrap|ea|1|300|600|35|chicken shawarma
+falafel|4 balls|ea|4|70|230|9|
+kebab|2 skewers|ea|2|200|400|40|kabob,kebabs,shish kebab,kofta,souvlaki
+greek salad|1 bowl|ea|1|300|300|8|
+tabbouleh|1 cup|cup|1|160|180|3|
+pita|1 pita|ea|1|60|165|5.5|pita bread
+tzatziki|2 tbsp|tbsp|2|30|30|1.5|
+baba ganoush|2 tbsp|tbsp|2|30|50|1|
+shakshuka|1 serving (2 eggs)|ea|1|300|300|15|
+baklava|1 piece|ea|1|60|250|4|
+chicken parmesan|1 plate with pasta|ea|1|450|900|55|chicken parm
+fettuccine alfredo|1.5 cups|ea|1|300|750|20|alfredo pasta,alfredo
+pesto pasta|1.5 cups|ea|1|250|550|15|
+carbonara|1.5 cups|ea|1|250|650|25|spaghetti carbonara
+risotto|1 cup|cup|1|200|350|9|
+gnocchi|1 cup|cup|1|190|250|6|
+calzone|1 calzone|ea|1|350|900|40|
+garlic bread|1 piece|ea|1|50|170|4|
+tiramisu|1 slice|ea|1|120|450|7|
+bruschetta|2 pieces|ea|2|80|160|4|
+minestrone|1 cup|cup|1|240|130|5|
+feijoada|1 cup|cup|1|250|400|25|
+pao de queijo|3 pieces|ea|3|60|200|4|pão de queijo,cheese bread
+picanha|6 oz|oz|6|170|500|42|churrasco,brazilian steak
+coxinha|1 coxinha|ea|1|100|280|10|
+pastel de nata|1 tart|ea|1|60|220|3|pasteis de nata,portuguese tart,egg tart
+bifana|1 sandwich|ea|1|200|450|28|
+pierogi|6 pierogi|ea|6|200|420|14|perogies,pierogies
+kielbasa|1 link (3 oz)|ea|1|85|260|12|polish sausage
+schnitzel|1 cutlet|ea|1|150|450|30|wiener schnitzel,kotlet,kotlet schabowy
+goulash|1 cup|cup|1|250|320|25|gulasz
+borscht|1 cup|cup|1|240|120|4|barszcz
+cabbage rolls|2 rolls|ea|2|300|380|20|golabki,gołąbki
+zapiekanka|1 half baguette|ea|1|250|550|20|
+bbq ribs|half rack|ea|1|300|900|60|ribs
+pulled pork sandwich|1 sandwich|ea|1|250|550|30|pulled pork
+brisket|4 oz|oz|4|112|340|28|
+fish and chips|1 plate|ea|1|400|900|35|fish n chips
+clam chowder|1 cup|cup|1|245|230|9|chowder
+cornbread|1 piece|ea|1|60|200|4|
+biscuits and gravy|1 plate|ea|1|300|650|15|biscuit and gravy
+biscuit|1 biscuit|ea|1|60|210|4|
+corn dog|1 corn dog|ea|1|100|300|10|
+soft pretzel|1 pretzel|ea|1|120|390|9|
+grain bowl|1 bowl|ea|1|450|600|30|sweetgreen bowl,cava bowl,harvest bowl,buddha bowl
+chicken wrap|1 wrap|ea|1|250|500|30|caesar wrap`;
+const FOODS=FOOD_RAW.split('\n').map(l=>{const[n,s,u,q,g,c,p,a]=l.split('|');return{n,s,u,q:+q,g:+g,c:+c,p:+p,a:(a?a.split(','):[]).map(x=>x.trim()).filter(Boolean)}});
+const NUMW={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,half:0.5,couple:2,few:3,dozen:12};
+const UNITS={splash:'tbsp',dash:'tbsp',drizzle:'tbsp',cup:'cup',cups:'cup',c:'cup',glass:'cup',glasses:'cup',mug:'cup',tbsp:'tbsp',tbs:'tbsp',tablespoon:'tbsp',tablespoons:'tbsp',tsp:'tsp',teaspoon:'tsp',teaspoons:'tsp',oz:'oz',ounce:'oz',ounces:'oz',g:'g',gram:'g',grams:'g',gr:'g',lb:'lb',lbs:'lb',pound:'lb',pounds:'lb',slice:'slice',slices:'slice',piece:'ea',pieces:'ea',pc:'ea',pcs:'ea',scoop:'scoop',scoops:'scoop',can:'can',cans:'can',bottle:'bottle',bottles:'bottle',bowl:'serving',bowls:'serving',plate:'serving',plates:'serving',serving:'serving',servings:'serving',order:'serving',handful:'oz',handfuls:'oz',bar:'ea',bars:'ea',stick:'ea',sticks:'ea',link:'ea',links:'ea',container:'ea',cont:'ea'};
+const SIZES={small:0.75,medium:1,regular:1,large:1.3,big:1.3,huge:1.6,extra:1.3};
+const TSP={cup:48,tbsp:3,tsp:1},GR={g:1,oz:28.35,lb:453.6};
+const singular=w=>w.length>3&&w.endsWith('ies')?w.slice(0,-3)+'y':w.length>3&&/(ches|shes|oes)$/.test(w)?w.slice(0,-2):w.length>2&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w;
+const toks=s=>s.toLowerCase().replace(/[^a-z0-9&% ]/g,' ').split(/\s+/).filter(Boolean).map(singular);
+const STOPF=new Set(['of','the','some','my','fresh','homemade']);
+// phrases that contain "and"/"with" and must not be split
+const KEEP=[...new Set(FOODS.flatMap(f=>[f.n,...f.a]).filter(x=>/ (and|with) /.test(x)))].sort((a,b)=>b.length-a.length);
+function bestFood(name){
+  const t=toks(name).filter(w=>!STOPF.has(w));if(!t.length)return null;const tj=t.join(' ');
+  let best=null,bs=0;
+  for(const f of FOODS){for(const nm of [f.n,...f.a]){
+    const nt=toks(nm),nj=nt.join(' ');let sc=0;
+    if(nj===tj)sc=100;
+    else if((' '+tj+' ').includes(' '+nj+' '))sc=55+nj.length;   // "grilled chicken breast" contains "chicken breast"
+    else if((' '+nj+' ').includes(' '+tj+' '))sc=35+tj.length;   // "chick" → no, "pepperoni" in "pepperoni pizza"
+    else{const hit=nt.filter(w=>t.includes(w)).length;if(hit)sc=hit/Math.max(nt.length,t.length)*30}
+    if(nm!==f.n)sc-=0.5;
+    if(sc>bs){bs=sc;best=f}
+  }}
+  return bs>=15?best:null;
+}
+function parseQty(words){ // returns [qty, rest]
+  let q=null,i=0;const w=words;
+  const num=x=>{if(/^\d+(\.\d+)?$/.test(x))return +x;if(/^\d+\/\d+$/.test(x)){const[a,b]=x.split('/');return a/b}if(x==='½')return .5;if(x==='¼')return .25;if(/^\d+x$/.test(x))return +x.slice(0,-1);return NUMW[x]};
+  if(w.length&&num(w[0])!=null){q=num(w[0]);i=1;
+    if(w[1]&&/^\d+\/\d+$/.test(w[1])){q+=num(w[1]);i=2}
+    if((w[0]==='a'||w[0]==='an')&&w[1]==='half'){q=0.5;i=2}
+    if(w[0]==='half'&&(w[1]==='a'||w[1]==='an'))i=2;
+    if(w[i]==='and'&&w[i+1]==='a'&&w[i+2]==='half'){q+=0.5;i+=3}
+  }
+  return [q,w.slice(i)];
+}
+function parseChunk(raw){
+  let text=raw.toLowerCase().replace(/(\d)\s*(g|oz|lb|ml)\b/g,'$1 $2').replace(/(\d)(cups?|tbsp|tsp|slices?)\b/g,'$1 $2').trim();
+  let words=text.split(/\s+/).filter(Boolean);
+  let [q,rest]=parseQty(words);
+  // trailing "x2" or "×2"
+  const tail=rest.length&&/^(x|×)?\d+$/.test(rest[rest.length-1])&&rest.length>1?+rest[rest.length-1].replace(/[x×]/,''):null;
+  if(tail&&q==null){q=tail;rest=rest.slice(0,-1)}
+  let unit=null,size=1;
+  if(rest.length&&SIZES[rest[0]]!=null&&rest.length>1){size=SIZES[rest[0]];rest=rest.slice(1)}
+  if(rest.length>1&&UNITS[rest[0]]){unit=UNITS[rest[0]];rest=rest.slice(1)}
+  if(rest[0]==='of')rest=rest.slice(1);
+  if(rest.length&&SIZES[rest[0]]!=null&&rest.length>1){size=SIZES[rest[0]];rest=rest.slice(1)}
+  const name=rest.join(' '),f=bestFood(name);
+  if(!f)return{raw:raw.trim(),miss:true};
+  const Q=q??1;let fac;
+  if(!unit)fac=(q==null?1:(['ea','slice','scoop','can','bottle'].includes(f.u)?Q/f.q:Q))*(f.u==='ea'||f.u==='serving'?size:1);
+  else if(unit===f.u)fac=Q/f.q;
+  else if(TSP[unit]&&TSP[f.u])fac=Q*TSP[unit]/(f.q*TSP[f.u]);
+  else if(GR[unit]&&f.g)fac=Q*GR[unit]/f.g;
+  else if(GR[unit]&&GR[f.u])fac=Q*GR[unit]/(f.q*GR[f.u]);
+  else if(TSP[unit]&&f.g&&f.u!=='ea')fac=Q*TSP[unit]/48*240/f.g; // rough: 1 cup ≈ 240 g
+  else fac=Q;
+  fac=Math.max(0.05,Math.round(fac*100)/100);
+  return{f,fac,amt:(q!=null||unit?(raw.trim()):'1 × '+f.s)};
+}
+function splitMeal(text){
+  let t=text.replace(/\r/g,'');
+  const marks=[];KEEP.forEach((k,i)=>{const re=new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi');t=t.replace(re,m=>{marks.push(m);return '§'+(marks.length-1)+'§'})});
+  return t.split(/\n|,|;|\+|\band\b|\bwith\b|\bplus\b/i).map(x=>x.replace(/§(\d+)§/g,(_,i)=>marks[i]).trim()).filter(x=>x&&!/^(a|an|some)$/i.test(x));
+}
+const SPLASH=new Set(['whole milk','2% milk','skim milk','oat milk','almond milk','heavy cream','half and half','creamer']);
+function parseMeal(text){
+  const items=splitMeal(text).map(parseChunk);
+  items.forEach((it,i)=>{const prev=items[i-1];if(it.f&&prev?.f&&/coffee|tea|latte|cappuccino/.test(prev.f.n)&&SPLASH.has(it.f.n)&&(it.amt||'').startsWith('1 ×')){it.fac=it.f.u==='cup'?0.125:2;it.amt='splash'}});
+  return items;
+}
+const itemCal=it=>it.f?Math.round(it.f.c*it.fac):Math.round(it.cal||0);
+const itemP=it=>it.f?Math.round(it.f.p*it.fac*10)/10:Math.round((it.p||0)*10)/10;
+const MEALS=[['b','Breakfast','🍳'],['l','Lunch','🥪'],['d','Dinner','🍝'],['s','Snacks','🍎']];
+const defMeal=()=>{const h=new Date().getHours();return h<11?'b':h<15?'l':h<17?'s':h<21?'d':'s'};
+let meal=defMeal(),preview=[],offQ=null,offRes=null,offPick=null;
+
+function renderFood(){
+  const t=todayISO(),d=S.days[cur]||{},cals=calTotal(d),tgt=calTarget(),prot=protTotal(d),st=S.settings;
+  $('fTitle').textContent=cur===t?'Food Today':DAYNAME[slotOfDate(cur)];
+  $('fDate').textContent=fmt(cur);$('fPrev').disabled=cur<=S.settings.start;$('fNext').disabled=cur>=t;
+  const left=tgt-cals;
+  $('fSum').innerHTML='<div class="sumgrid">'+ring(cals/tgt,cals>tgt?'var(--bad)':'var(--accent)',116,11,'<div><b style="color:'+(left<0?'var(--bad)':'var(--text)')+'">'+Math.abs(left).toLocaleString()+'</b><small>'+(left<0?'Over':'Left')+'</small></div>')+
+    '<div><div class="row between"><span class="sub">Goal</span><b>'+tgt.toLocaleString()+'</b></div><div class="row between" style="margin-top:6px"><span class="sub">Eaten</span><b>'+cals.toLocaleString()+'</b></div>'+
+    '<div class="row between" style="margin-top:12px"><span class="sub">🍗 Protein</span><b>'+Math.round(prot)+' <span class="sub">/ '+st.protein+'g</span></b></div><div class="bar" style="margin-top:6px"><i style="width:'+Math.min(100,prot/st.protein*100)+'%;background:var(--blue)"></i></div></div></div>';
+  $('mealPick').innerHTML=MEALS.map(([k,l,e])=>'<button class="small stack '+(k===meal?'on':'')+'" data-meal="'+k+'"><span>'+e+'</span>'+l+'</button>').join('');
+  renderPreview();renderSearch();
+  const recent=recentFoods();
+  $('fQuick').innerHTML=(S.meals.length?'<div class="hint" style="margin-top:12px">My Meals · Tap To Add</div><div class="chips">'+S.meals.map((m,i)=>'<button class="chip" data-mymeal="'+i+'">⭐ '+esc(m.name)+' · '+m.items.reduce((a,x)=>a+x.cal,0)+'</button>').join('')+'</div>':'')+
+    (recent.length?'<div class="hint" style="margin-top:12px">Recent · Tap To Add</div><div class="chips">'+recent.map((f,i)=>'<button class="chip" data-recent="'+i+'">'+esc(f.name)+' · '+f.cal+'</button>').join('')+'</div>':'');
+  const yd=S.days[addDays(cur,-1)]||{};
+  $('meals').innerHTML=MEALS.map(([k,l,e])=>{
+    const items=foods(d).map((f,i)=>({...f,i})).filter(f=>(f.meal||'s')===k),tot=items.reduce((a,f)=>a+(+f.cal||0),0),yIt=foods(yd).filter(f=>(f.meal||'s')===k);
+    return '<div class="card"><div class="row between"><div class="title">'+e+' '+l+'</div><div class="title">'+tot.toLocaleString()+'</div></div>'+
+      (items.length?items.map(f=>'<div class="food"><div class="grow"><div>'+esc(f.name)+'</div>'+(f.amt?'<div class="hint">'+esc(f.amt)+'</div>':'')+'</div><span class="sub">'+(f.p?Math.round(f.p)+'g · ':'')+f.cal+'</span><button class="small" data-delfood="'+f.i+'">✕</button></div>').join(''):'<div class="hint" style="margin-top:4px">Nothing yet.</div>')+
+      '<div class="row" style="gap:6px;margin-top:8px">'+(items.length?'<button class="small grow" data-savemeal="'+k+'">⭐ Save As Meal</button>':'')+(yIt.length?'<button class="small grow" data-copyy="'+k+'">↺ Same As Yesterday ('+yIt.reduce((a,f)=>a+(+f.cal||0),0)+')</button>':'')+'</div></div>';
+  }).join('');
+}
+function renderPreview(){
+  if(!preview.length){$('fPrev2').innerHTML='';return}
+  const tot=preview.reduce((a,it)=>a+(it.miss?0:itemCal(it)),0),pt=preview.reduce((a,it)=>a+(it.miss?0:itemP(it)),0);
+  $('fPrev2').innerHTML='<div style="margin-top:12px">'+preview.map((it,i)=>it.miss?
+    '<div class="food" style="align-items:flex-start"><div class="grow"><div style="color:var(--warn)">“'+esc(it.raw)+'”: not in the list</div><div class="row" style="gap:6px;margin-top:6px"><input type="number" inputmode="numeric" placeholder="Cal" data-mcal="'+i+'" style="width:80px;padding:7px"><input type="number" inputmode="numeric" placeholder="Protein" data-mp="'+i+'" style="width:84px;padding:7px"><button class="small" data-search="'+i+'">🔎 Look Up</button></div></div><button class="small" data-prem="'+i+'">✕</button></div>':
+    '<div class="food"><div class="grow"><div>'+esc(it.name||it.f.n)+'</div><div class="hint">'+(it.f?(Math.round(it.fac*100)/100)+' × '+esc(it.f.s):esc(it.amt||''))+'</div></div><span class="sub">'+itemP(it)+'g · <b style="color:var(--text)">'+itemCal(it)+'</b></span>'+(it.f?'<button class="small" data-pstep="'+i+':-1">−</button><button class="small" data-pstep="'+i+':1">+</button>':'')+'<button class="small" data-prem="'+i+'">✕</button></div>').join('')+
+    '</div><div class="row between" style="margin-top:8px"><span class="title">Total</span><span class="title">'+tot.toLocaleString()+' cal · '+Math.round(pt)+'g protein</span></div>'+
+    '<button class="on wide" data-padd="1">Add To '+MEALS.find(m=>m[0]===meal)[1]+'</button>';
+}
+function renderSearch(){
+  const box=$('fSearch');
+  if(offQ==null){box.innerHTML='';return}
+  let h='<div class="card" style="background:var(--card2);margin-top:12px"><div class="row" style="gap:6px"><input id="offIn" value="'+esc(offQ)+'" placeholder="Brand or food, e.g. Chobani vanilla"><button class="small" data-offgo="1">Search</button><button class="small" data-offx="1">✕</button></div>';
+  if(offRes==='loading')h+='<div class="hint" style="margin-top:8px">Searching…</div>';
+  else if(offRes==='error')h+='<div class="hint" style="margin-top:8px">Couldn\'t reach the food database. Enter calories by hand instead.</div>';
+  else if(Array.isArray(offRes)){
+    if(!offRes.length)h+='<div class="hint" style="margin-top:8px">No matches. Try fewer words, or the brand name.</div>';
+    h+=offRes.map((r,i)=>'<div class="food" data-offpick="'+i+'" style="cursor:pointer"><div class="grow"><div>'+esc(r.name)+'</div><div class="hint">'+esc(r.brand)+' · '+Math.round(r.k100)+' cal / 100g'+(r.serv?' · serving '+esc(r.servTxt||r.serv+'g'):'')+'</div></div><span class="sub">'+(r.serv?Math.round(r.k100*r.serv/100)+' cal':'')+' ›</span></div>').join('');
+  }
+  if(offPick!=null){const r=offRes[offPick];h+='<div class="plan" style="margin-top:8px"><b>'+esc(r.name)+'</b><div class="row" style="gap:6px;margin-top:6px"><span class="hint">How many grams?</span><input type="number" inputmode="decimal" id="offG" value="'+(r.serv||100)+'" style="width:90px;padding:7px"><button class="small on" data-offadd="1">Use This</button></div></div>'}
+  box.innerHTML=h+'<div class="hint" style="margin-top:6px">Results from Open Food Facts, a free public food database.</div></div>';
+}
+async function offSearch(q){
+  offQ=q;offRes='loading';offPick=null;renderSearch();
+  try{
+    const r=await fetch('https://search.openfoodfacts.org/search?q='+encodeURIComponent(q)+'&page_size=12&fields=product_name,brands,nutriments,serving_quantity,serving_size');
+    const j=await r.json();
+    offRes=(j.hits||[]).filter(h=>h.product_name&&h.nutriments&&h.nutriments['energy-kcal_100g']!=null).slice(0,8).map(h=>({name:h.product_name,brand:(Array.isArray(h.brands)?h.brands.join(', '):h.brands)||'',k100:+h.nutriments['energy-kcal_100g'],p100:+(h.nutriments.proteins_100g||0),serv:+h.serving_quantity||null,servTxt:h.serving_size||''}));
+  }catch(e){offRes='error'}
+  renderSearch();
+}
+function addFoods(list){
+  const d=getDay(cur);d.foods=d.foods||[];list.forEach(x=>d.foods.push({name:x.name,cal:Math.round(x.cal),p:Math.round((x.p||0)*10)/10,amt:x.amt||'',meal:x.meal||meal}));
+  save();renderFood();
+}
+$('fEst').onclick=()=>{
+  const txt=$('fText').value.trim();if(!txt)return toast('Type What You Ate');
+  preview=preview.concat(parseMeal(txt));$('fText').value='';renderFood();
+  if(preview.some(x=>x.miss))toast('Some Items Need A Quick Look');
+};
+$('fText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('fEst').click()}});
+$('mAdd').onclick=()=>{const n=$('mName').value.trim(),c=+$('mCal').value;if(!n||!c)return toast('Add A Name And Calories');addFoods([{name:n,cal:c,p:+$('mP').value||0}]);['mName','mCal','mP'].forEach(i=>$(i).value='');toast('Added')};
+$('fPrev').onclick=()=>{cur=addDays(cur,-1);renderFood()};
+$('fNext').onclick=()=>{cur=addDays(cur,1);renderFood()};
+$('v-food').addEventListener('input',e=>{const t=e.target;if(t.dataset.mcal!=null)preview[+t.dataset.mcal].cal=+t.value;if(t.dataset.mp!=null)preview[+t.dataset.mp].p=+t.value});
+$('v-food').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='offIn')offSearch(e.target.value.trim())});
+$('v-food').addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-offpick]');if(!t)return;const ds=t.dataset;
+  if(ds.meal){meal=ds.meal;return renderFood()}
+  if(ds.pstep){const[i,dir]=ds.pstep.split(':').map(Number),it=preview[i];const step=it.fac<1?0.25:0.5;it.fac=Math.max(0.25,Math.round((it.fac+dir*step)*100)/100);return renderPreview()}
+  if(ds.prem){preview.splice(+ds.prem,1);return renderPreview()}
+  if(ds.padd){
+    const bad=preview.filter(x=>x.miss&&!x.cal);if(bad.length)return toast('Add Calories Or Remove “'+bad[0].raw+'”');
+    addFoods(preview.map(it=>it.miss?{name:it.raw,cal:it.cal,p:it.p||0,amt:'your estimate'}:{name:it.name||it.f.n[0].toUpperCase()+it.f.n.slice(1),cal:itemCal(it),p:itemP(it),amt:it.f?(Math.round(it.fac*100)/100)+' × '+it.f.s:it.amt}));
+    preview=[];renderFood();return toast('Added To '+MEALS.find(m=>m[0]===meal)[1]+' ✓')}
+  if(ds.search){offSearch(preview[+ds.search].raw);offSearch.forIdx=+ds.search;return}
+  if(ds.offgo)return offSearch($('offIn').value.trim());
+  if(ds.offx){offQ=null;offRes=null;offPick=null;return renderSearch()}
+  if(ds.offpick!=null){offPick=+ds.offpick;return renderSearch()}
+  if(ds.offadd){const r=offRes[offPick],g=+$('offG').value||100,item={name:r.name+(r.brand?' ('+r.brand.split(',')[0]+')':''),cal:r.k100*g/100,p:r.p100*g/100,amt:g+' g'};
+    if(offSearch.forIdx!=null&&preview[offSearch.forIdx]?.miss)preview[offSearch.forIdx]=item;else preview.push(item);
+    offSearch.forIdx=null;offQ=null;offRes=null;offPick=null;return renderFood()}
+  if(ds.recent){const f=recentFoods()[+ds.recent];addFoods([{...f,meal}]);return toast('Added')}
+  if(ds.mymeal){const m=S.meals[+ds.mymeal];addFoods(m.items.map(x=>({...x,meal})));return toast(m.name+' Added')}
+  if(ds.delfood){const d=getDay(cur);d.foods.splice(+ds.delfood,1);save();return renderFood()}
+  if(ds.copyy){const yd=S.days[addDays(cur,-1)]||{};addFoods(foods(yd).filter(f=>(f.meal||'s')===ds.copyy).map(f=>({...f,meal:ds.copyy})));return toast('Copied')}
+  if(ds.savemeal){const k=ds.savemeal,items=foods(S.days[cur]||{}).filter(f=>(f.meal||'s')===k);const name=prompt('Name this meal (e.g. "Usual Breakfast")',MEALS.find(m=>m[0]===k)[1]);if(!name)return;
+    S.meals=S.meals.filter(m=>m.name.toLowerCase()!==name.trim().toLowerCase());S.meals.unshift({name:name.trim(),items:items.map(f=>({name:f.name,cal:f.cal,p:f.p,amt:f.amt||''}))});S.mu=Date.now();save();renderFood();return toast('Saved To My Meals ⭐')}
+});
+
+/* ============================== weight by week (Progress) ============================== */
+function renderWByWeek(){
+  const W=weekWeights(),ks=Object.keys(W).sort();
+  if(!ks.length){$('wByWeek').innerHTML='<div class="hint">Log your weight once a week (on the Today screen or in the check-in below). Each week shows up here with the change from the week before.</div>';return}
+  const first=W[ks[0]].weight;
+  $('wByWeek').innerHTML='<table><tr><th>Week</th><th>Date</th><th>Weight</th><th>Vs Last Week</th><th>Total</th></tr>'+ks.slice().reverse().map((k,i,arr)=>{
+    const m=W[k],prev=arr[i+1]?W[arr[i+1]]:null,ch=prev?+(m.weight-prev.weight).toFixed(1):null,tot=+(m.weight-first).toFixed(1);
+    const col=x=>x<0?'var(--good)':x>0?'var(--bad)':'var(--dim)';
+    return '<tr><td>W'+weekNo(k)+'</td><td>'+short(m.date)+'</td><td><b>'+m.weight+'</b></td><td style="color:'+(ch==null?'var(--dim)':col(ch))+'">'+(ch==null?'start':(ch>0?'+':'')+ch)+'</td><td style="color:'+col(tot)+'">'+(tot>0?'+':'')+tot+'</td></tr>'}).join('')+'</table>';
+}
+
+/* ============================== SYNC (laptop ⇄ phone) ============================== */
+const FB={apiKey:"AIzaSyDu-bAYH7t7rf-y3Fs0K1GjyvjFrSTDSSc",authDomain:"tasks-oj.firebaseapp.com",projectId:"tasks-oj",storageBucket:"tasks-oj.firebasestorage.app",messagingSenderId:"165391193367",appId:"1:165391193367:web:5c839c148f4b4d00a95352"};
+const SY={code:'',F:null,db:null,unsub:null,last:0,err:'',t:null,pendingRender:false,prefRemote:false};
+try{SY.code=localStorage.getItem('lean_sync')||''}catch(e){}
+const DEVICE=/iPhone|iPad|Android/i.test(navigator.userAgent)?'Phone':'Laptop';
+const fmtCode=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+function newCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>A[b%A.length]).join('')}
+function mergeState(L,R,prefRemote){
+  const out={...L},u=x=>x?.u||0;
+  out.days={...L.days};for(const k in (R.days||{})){const a=L.days[k],b=R.days[k];if(!a||u(b)>u(a)||(prefRemote&&u(b)===u(a)))out.days[k]=b}
+  out.deleted={...(L.deleted||{})};for(const k in (R.deleted||{}))out.deleted[k]=Math.max(out.deleted[k]||0,R.deleted[k]);
+  const ms={};[...(L.measures||[])].forEach(m=>ms[m.date]=m);(R.measures||[]).forEach(m=>{const a=ms[m.date];if(!a||u(m)>u(a)||(prefRemote&&u(m)===u(a)))ms[m.date]=m});
+  out.measures=Object.values(ms).filter(m=>!(out.deleted['m:'+m.date]>=u(m)));
+  out.checks={...(L.checks||{})};for(const k in (R.checks||{})){const a=out.checks[k],b=R.checks[k];if(!a||u(b)>u(a))out.checks[k]=b}
+  const pick=(f,tk)=>{const lt=L[tk]||0,rt=R[tk]||0;if(rt>lt||(prefRemote&&rt>=lt)){out[f]=R[f];out[tk]=rt}};
+  pick('settings','su');pick('rem','ru');pick('meals','mu');
+  out.settings={...DEF.settings,...out.settings};out.meals=out.meals||[];out.v2=1;
+  return out;
+}
+async function syncInit(){
+  const p=new URLSearchParams(location.search).get('sync');
+  if(p){const c=p.toUpperCase().replace(/[^A-Z0-9]/g,'');history.replaceState(null,'',location.pathname);if(/^[A-Z2-9]{16}$/.test(c)&&c!==SY.code){SY.code=c;SY.prefRemote=true;try{localStorage.setItem('lean_sync',c)}catch(e){}toast('Connecting To Your Other Device…')}}
+  if(SY.code)syncStart();
+}
+async function syncStart(){
+  try{
+    if(!SY.F){const SDK='https://www.gstatic.com/firebasejs/10.12.2/';const[a,f]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-firestore.js')]);SY.F=f;SY.db=f.getFirestore(a.initializeApp(FB,'lean'))}
+    const F=SY.F,ref=F.doc(SY.db,'lean_sync',SY.code);
+    SY.unsub?.();
+    SY.unsub=F.onSnapshot(ref,snap=>{
+      SY.err='';SY.last=Date.now();
+      if(snap.metadata.hasPendingWrites)return syncStatus();
+      if(!snap.exists()){if(SY.prefRemote){SY.err='No data found for that code yet.';SY.prefRemote=false}syncPushNow();return syncStatus()}
+      let R;try{R=JSON.parse(snap.data().data)}catch(e){return}
+      const merged=mergeState(S,R,SY.prefRemote);const was=SY.prefRemote;SY.prefRemote=false;
+      const ms=JSON.stringify(merged);
+      if(ms!==JSON.stringify(S)){S=merged;saveLocal();rerender();if(was)toast('Synced ✓ Your Data Is Here')}
+      if(ms!==snap.data().data)syncPush();
+      syncStatus();
+    },err=>{SY.err='Sync paused: '+(err.code||'offline');syncStatus()});
+    syncPhotos();
+  }catch(e){SY.err='Couldn\'t connect. It\'ll retry when you reopen the app.';syncStatus()}
+}
+function syncPush(){if(!SY.code||!SY.F)return;clearTimeout(SY.t);SY.t=setTimeout(syncPushNow,1200)}
+function syncPushNow(){if(!SY.code||!SY.F)return;const F=SY.F;F.setDoc(F.doc(SY.db,'lean_sync',SY.code),{data:JSON.stringify(S),updatedAt:Date.now(),device:DEVICE}).catch(e=>{SY.err='Couldn\'t save to sync: '+(e.code||e.message);syncStatus()})}
+function rerender(){
+  const ae=document.activeElement;if(ae&&ae.matches('input,textarea')&&ae.value){SY.pendingRender=true;return}
+  const v=document.querySelector('.view.act')?.id?.slice(2);if(v)({today:renderToday,food:renderFood,week:renderWeek,progress:renderProgress,rem:renderRem,more:renderMore})[v]?.();
+}
+document.addEventListener('focusout',()=>{if(SY.pendingRender){SY.pendingRender=false;setTimeout(rerender,50)}});
+const pid=k=>k.replace(':','_');
+function syncPhotoUp(k,v){if(!SY.code||!SY.F)return;const F=SY.F;F.setDoc(F.doc(SY.db,'lean_sync',SY.code,'photos',pid(k)),{img:v}).catch(()=>{})}
+function syncPhotoDel(k){if(!SY.code||!SY.F)return;const F=SY.F;F.deleteDoc(F.doc(SY.db,'lean_sync',SY.code,'photos',pid(k))).catch(()=>{})}
+async function syncPhotos(){
+  if(!SY.code||!SY.F)return;const F=SY.F;
+  try{
+    const snap=await F.getDocs(F.collection(SY.db,'lean_sync',SY.code,'photos')),local=await pAll(),remote=new Set();let got=0;
+    for(const d of snap.docs){const k=d.id.replace('_',':');remote.add(k);if(!local[k]){await pPut(k,d.data().img);got++}}
+    for(const k in local)if(!remote.has(k)&&!S.deleted['m:'+k.split(':')[0]])syncPhotoUp(k,local[k]);
+    if(got&&$('v-progress').classList.contains('act'))renderPhotos();
+  }catch(e){}
+}
+function syncStatus(){if($('v-more').classList.contains('act'))renderSync()}
+function renderSync(){
+  const b=$('syncBox');
+  if(!SY.code){b.innerHTML='<div class="hint">Log on your phone at the gym, check charts on your laptop. Everything stays the same on both. Your data is kept under a private 16-character code that only your devices know.</div>'+
+    '<button class="on wide" data-sync="on">Turn On Sync</button>'+
+    '<label class="f">Already Turned On On Your Other Device? Enter Its Code</label><div class="row" style="gap:6px"><input id="syncIn" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off"><button data-sync="join" style="flex:none">Connect</button></div>';return}
+  const ago=SY.last?Math.round((Date.now()-SY.last)/1000):null;
+  const link=location.origin+location.pathname+'?sync='+SY.code;
+  b.innerHTML='<div class="'+(SY.err?'tip':'goodbox')+'">'+(SY.err?esc(SY.err):'✓ Sync is on'+(ago!=null?' · checked '+(ago<60?'just now':Math.round(ago/60)+' min ago'):' · connecting…'))+'</div>'+
+    '<div class="hint">Your code</div><div class="title" style="font-size:20px;letter-spacing:1px;font-family:ui-monospace,Menlo,monospace">'+fmtCode(SY.code)+'</div>'+
+    '<div class="hint" style="margin-top:8px">To connect your phone: tap <b>Copy Phone Link</b>, text or AirDrop it to yourself, and open it on your phone. Or type the code on the other device.</div>'+
+    '<div class="row" style="gap:6px;margin-top:8px"><button class="grow on" data-sync="copy" data-link="'+esc(link)+'">Copy Phone Link</button><button class="grow" data-sync="now">Sync Now</button></div>'+
+    '<button class="small ghost wide" data-sync="off">Turn Off On This Device</button>';
+}
+$('syncBox').addEventListener('click',async e=>{
+  const a=e.target.dataset.sync;if(!a)return;
+  if(a==='on'){SY.code=newCode();S.su=S.ru=S.mu=Date.now();saveLocal();try{localStorage.setItem('lean_sync',SY.code)}catch(_){}await syncStart();syncPushNow();renderSync();toast('Sync On ☁️')}
+  if(a==='join'){const c=($('syncIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-Z2-9]{16}$/.test(c))return toast('That Code Should Be 16 Letters/Numbers');SY.code=c;SY.prefRemote=true;try{localStorage.setItem('lean_sync',c)}catch(_){}await syncStart();renderSync()}
+  if(a==='copy'){const l=e.target.dataset.link;try{await navigator.clipboard.writeText(l);toast('Link Copied 📋')}catch(_){prompt('Copy this link:',l)}}
+  if(a==='now'){syncPushNow();syncPhotos();toast('Synced')}
+  if(a==='off'){if(!confirm('Stop syncing on this device? Your data stays here and on your other device.'))return;SY.unsub?.();SY.unsub=null;SY.code='';try{localStorage.removeItem('lean_sync')}catch(_){}renderSync()}
+});
+setInterval(()=>{if($('v-more').classList.contains('act')&&SY.code)renderSync()},15000);
 
 /* ============================== tabs ============================== */
 function show(v){
   document.querySelectorAll('.view').forEach(e=>e.classList.toggle('act',e.id==='v-'+v));
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('act',b.dataset.v===v));
-  ({today:renderToday,week:renderWeek,progress:renderProgress,rem:renderRem,more:renderMore})[v]();
+  ({today:renderToday,food:renderFood,week:renderWeek,progress:renderProgress,rem:renderRem,more:renderMore})[v]();
   window.scrollTo(0,0);
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   if(b.dataset.v==='today'&&!$('v-today').classList.contains('act'))cur=todayISO()<S.settings.start?S.settings.start:todayISO();
   if(b.dataset.v==='week')wMon=monday(todayISO());
+  if(b.dataset.v==='food'&&!$('v-food').classList.contains('act')&&!$('v-today').classList.contains('act'))cur=todayISO()<S.settings.start?S.settings.start:todayISO();
   show(b.dataset.v);
 });
-save();show('today');
+saveLocal();show('today');syncInit();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-back]');if(b&&!b.closest('#daily')&&!b.closest('#nudges'))show(b.dataset.go||b.dataset.back)});
 // day rolls over while the app sits open
 let lastDay=todayISO();setInterval(()=>{if(todayISO()!==lastDay){if(cur===lastDay)cur=todayISO();lastDay=todayISO();if($('v-today').classList.contains('act'))renderToday()}},60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
